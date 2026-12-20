@@ -1,3 +1,5 @@
+![Portada Reporte Ejecutivo Bancario 360°](PORTADA_BANCO_POWERBI_2026.png)
+
 # 🏦 Reporte Ejecutivo Bancario 360° — Créditos, Cartera, Riesgo NIIF 9 y NPS (2025–2026)
 
 > **Caso de Uso de Prueba Técnica Senior BI & Storytelling Financiero**  
