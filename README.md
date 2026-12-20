@@ -2,6 +2,9 @@
 
 # 🏦 Reporte Ejecutivo Bancario 360° — Créditos, Cartera, Riesgo NIIF 9 y NPS (2025–2026)
 
+[![Ver Dashboard Interactivo en Power BI](https://img.shields.io/badge/🌐_VER_DASHBOARD_EN_VIVO-Power_BI_Service-F2C811?style=for-the-badge&logo=powerbi&logoColor=000000)](https://app.powerbi.com/view?r=eyJrIjoiMjI1NGQyNjQtNDZmMC00NTYwLTg3ZTItMzk5OWM5MTNlZGI5IiwidCI6IjMwOTE4NjllLTFiNWMtNDlhNy1iZWQwLTA1ODJiMjBlYzg0NSIsImMiOjJ9)
+
+> **🔗 Dashboard Interactivo en Vivo:** [Abrir Reporte Bancario Ejecutivo 2026 en Power BI Service](https://app.powerbi.com/view?r=eyJrIjoiMjI1NGQyNjQtNDZmMC00NTYwLTg3ZTItMzk5OWM5MTNlZGI5IiwidCI6IjMwOTE4NjllLTFiNWMtNDlhNy1iZWQwLTA1ODJiMjBlYzg0NSIsImMiOjJ9)  
 > **Caso de Uso de Prueba Técnica Senior BI & Storytelling Financiero**  
 > **Arquitectura:** Power BI Desktop (**PBIP + PBIR + TMDL**) • Esquema Constelación (Kimball) • 60 Medidas DAX • Visuales Nativos + HTML Content Full-Bleed • 5 Tooltips Narrativos • Menú Lateral Vertical  
 > **Autor:** **Ing. Juancito Peña Vizcaíno** (`@JuancitoDevV`)
