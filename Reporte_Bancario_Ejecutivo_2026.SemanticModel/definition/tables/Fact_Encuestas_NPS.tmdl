@@ -1,0 +1,99 @@
+table Fact_Encuestas_NPS
+	lineageTag: 37ee56c1-51f5-4428-90ed-f51716fec609
+
+	column ID_Encuesta
+		dataType: string
+		lineageTag: f226d0ca-dc0d-4766-9e5f-e9420995e373
+		summarizeBy: none
+		sourceColumn: ID_Encuesta
+
+	column ID_Fecha
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 66535ee7-0ffa-4131-8528-0f73d0d2400c
+		summarizeBy: none
+		sourceColumn: ID_Fecha
+
+	column ID_Cliente
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 4a298630-442c-4768-b169-0205aca0a510
+		summarizeBy: none
+		sourceColumn: ID_Cliente
+
+	column ID_Sucursal
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 5de45e96-d91c-4f5a-ba33-059ee2e22178
+		summarizeBy: none
+		sourceColumn: ID_Sucursal
+
+	column ID_Producto
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: f6ff6876-0960-45ec-a18f-0c8e6bc60813
+		summarizeBy: none
+		sourceColumn: ID_Producto
+
+	column ID_Canal
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 0f6c683e-d7e3-4e51-a573-fd6eb3e0601d
+		summarizeBy: none
+		sourceColumn: ID_Canal
+
+	column Segmento
+		dataType: string
+		lineageTag: 94b52dbe-a9d3-42c1-b279-6a2b3cb00fae
+		summarizeBy: none
+		sourceColumn: Segmento
+
+	column Calificacion_0_10
+		dataType: int64
+		formatString: 0
+		lineageTag: b9d9b167-6d2f-42d1-9c54-993769981adf
+		summarizeBy: average
+		sourceColumn: Calificacion_0_10
+
+	column Clasificacion_NPS
+		dataType: string
+		lineageTag: b65884e1-7785-4873-9182-d6b187f1a033
+		summarizeBy: none
+		sourceColumn: Clasificacion_NPS
+
+	column Valor_NPS
+		dataType: int64
+		formatString: 0
+		lineageTag: 1f964b7f-b460-4b29-bfa6-e25522c9b88d
+		summarizeBy: average
+		sourceColumn: Valor_NPS
+
+	column Motivo_Principal
+		dataType: string
+		lineageTag: 7f4b396d-1f98-4503-b737-059a38cbf96c
+		summarizeBy: none
+		sourceColumn: Motivo_Principal
+
+	column Tiempo_Respuesta_Hrs
+		dataType: double
+		formatString: 0.0
+		lineageTag: 40d34ebc-841a-4e22-83d0-7e8092c04abc
+		summarizeBy: average
+		sourceColumn: Tiempo_Respuesta_Hrs
+
+	partition Fact_Encuestas_NPS = m
+		mode: import
+		source =
+				let
+				    Origen = OrigenExcel,
+				    Hoja = Origen{[Item="Fact_Encuestas_NPS",Kind="Sheet"]}[Data],
+				    Encabezados = Table.PromoteHeaders(Hoja, [PromoteAllScalars=true]),
+				    Tipos = Table.TransformColumnTypes(Encabezados, {{"ID_Encuesta", type text}, {"ID_Fecha", Int64.Type}, {"ID_Cliente", Int64.Type}, {"ID_Sucursal", Int64.Type}, {"ID_Producto", Int64.Type}, {"ID_Canal", Int64.Type}, {"Segmento", type text}, {"Calificacion_0_10", Int64.Type}, {"Clasificacion_NPS", type text}, {"Valor_NPS", Int64.Type}, {"Motivo_Principal", type text}, {"Tiempo_Respuesta_Hrs", type number}})
+				in
+				    Tipos
+

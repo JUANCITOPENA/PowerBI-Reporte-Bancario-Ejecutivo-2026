@@ -1,0 +1,551 @@
+table _Medidas_DAX
+	lineageTag: af98aac1-8093-43ba-b8b5-d2ae196e165c
+
+	measure 'Cartera Total' = COALESCE(SUM(Fact_Cartera_Creditos[Saldo_Cartera_Activa]), 0)
+		formatString: \$#,0.0,,"M"
+		displayFolder: 01. Cartera y Ejecutivas
+		lineageTag: c4abd670-bcfa-4d77-80a4-55a0e83d4f94
+
+	measure 'Créditos Activos' = COALESCE(DISTINCTCOUNT(Fact_Cartera_Creditos[ID_Credito]), 0)
+		formatString: #,0
+		displayFolder: 01. Cartera y Ejecutivas
+		lineageTag: 465a835e-989a-4639-a890-9135273b1f74
+
+	measure 'Total Desembolsos' = COALESCE(SUM(Fact_Cartera_Creditos[Monto_Desembolsado]), 0)
+		formatString: \$#,0.0,,"M"
+		displayFolder: 01. Cartera y Ejecutivas
+		lineageTag: 8bd0b3b2-1ff2-4f35-bc14-3cf96d78becc
+
+	measure 'Total Recuperación' = COALESCE(SUM(Fact_Cartera_Creditos[Monto_Recuperado]), 0)
+		formatString: \$#,0.0,,"M"
+		displayFolder: 01. Cartera y Ejecutivas
+		lineageTag: fdfd0342-7b43-4645-8dcc-bcc2adf0d7cc
+
+	measure 'Tendencia Recuperación' = [Total Recuperación]
+		formatString: \$#,0.0,,"M"
+		displayFolder: 01. Cartera y Ejecutivas
+		lineageTag: 76374b7e-56fb-43c1-a0ea-2a2c51b8014e
+
+	measure 'Cartera Año Anterior' = COALESCE(CALCULATE([Cartera Total], SAMEPERIODLASTYEAR(Dim_Tiempo[Fecha])), 0)
+		formatString: \$#,0.0,,"M"
+		displayFolder: 01. Cartera y Ejecutivas
+		lineageTag: f86cfc6a-145f-45ea-bf3c-2ac67e26b8a2
+
+	measure 'Var Cartera YoY %' = DIVIDE([Cartera Total] - [Cartera Año Anterior], [Cartera Año Anterior], 0)
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 01. Cartera y Ejecutivas
+		lineageTag: 695f17ac-86e4-4c3a-a7e1-b1ba9ac07163
+
+	measure 'Créditos Año Anterior' = COALESCE(CALCULATE([Créditos Activos], SAMEPERIODLASTYEAR(Dim_Tiempo[Fecha])), 0)
+		formatString: #,0
+		displayFolder: 01. Cartera y Ejecutivas
+		lineageTag: 0088ad91-9d81-4600-b7d0-417b458d7ef5
+
+	measure 'Var Créditos YoY %' = DIVIDE([Créditos Activos] - [Créditos Año Anterior], [Créditos Año Anterior], 0)
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 01. Cartera y Ejecutivas
+		lineageTag: 4a8ab131-e312-481e-9219-049658b53070
+
+	measure 'Deuda Vencida' = COALESCE(SUM(Fact_Cartera_Creditos[Deuda_Vencida]), 0)
+		formatString: \$#,0.0,,"M"
+		displayFolder: 02. Riesgo Crediticio y Morosidad
+		lineageTag: 2f86f649-4262-4568-80e0-af3e3d6871c1
+
+	measure 'Índice de Morosidad' = DIVIDE([Deuda Vencida], [Cartera Total], 0)
+		formatString: 0.00%
+		displayFolder: 02. Riesgo Crediticio y Morosidad
+		lineageTag: dc8b8f32-8756-43ce-8a33-85f743601b8c
+
+	measure 'Morosidad Año Anterior' = COALESCE(CALCULATE([Índice de Morosidad], SAMEPERIODLASTYEAR(Dim_Tiempo[Fecha])), 0)
+		formatString: 0.00%
+		displayFolder: 02. Riesgo Crediticio y Morosidad
+		lineageTag: ce37e6de-0368-49e0-bd19-75f1734937a6
+
+	measure 'Var Morosidad pp' = [Índice de Morosidad] - [Morosidad Año Anterior]
+		formatString: +0.00%;-0.00%;0.00%
+		displayFolder: 02. Riesgo Crediticio y Morosidad
+		lineageTag: d6812c24-98a0-4a80-bb0d-3dab58557405
+
+	measure 'Deuda Vencida Mes Anterior' = COALESCE(CALCULATE([Deuda Vencida], DATEADD(Dim_Tiempo[Fecha], -1, MONTH)), 0)
+		formatString: \$#,0.0,,"M"
+		displayFolder: 02. Riesgo Crediticio y Morosidad
+		lineageTag: 12db6fad-f2ca-42d2-9c52-db96f66e3853
+
+	measure 'Var Deuda Vencida MoM %' = DIVIDE([Deuda Vencida] - [Deuda Vencida Mes Anterior], [Deuda Vencida Mes Anterior], 0)
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 02. Riesgo Crediticio y Morosidad
+		lineageTag: c2e35025-7d25-4201-935b-4a161b298c19
+
+	measure 'Provisiones NIIF 9' = COALESCE(SUM(Fact_Cartera_Creditos[Provision_NIIF9]), 0)
+		formatString: \$#,0.0,,"M"
+		displayFolder: 02. Riesgo Crediticio y Morosidad
+		lineageTag: e2d089ac-6cab-41b3-b47f-b0a955eb5b80
+
+	measure 'Provisiones Año Anterior' = COALESCE(CALCULATE([Provisiones NIIF 9], SAMEPERIODLASTYEAR(Dim_Tiempo[Fecha])), 0)
+		formatString: \$#,0.0,,"M"
+		displayFolder: 02. Riesgo Crediticio y Morosidad
+		lineageTag: 09d91570-0422-459e-aa8a-4d7fd141a4e6
+
+	measure 'Cobertura de Riesgo' = DIVIDE([Provisiones NIIF 9], [Deuda Vencida], 0)
+		formatString: 0.0%
+		displayFolder: 02. Riesgo Crediticio y Morosidad
+		lineageTag: 6f0b2d93-3671-4136-836d-559e495d736e
+
+	measure 'Cobertura Año Anterior' = COALESCE(CALCULATE([Cobertura de Riesgo], SAMEPERIODLASTYEAR(Dim_Tiempo[Fecha])), 0)
+		formatString: 0.0%
+		displayFolder: 02. Riesgo Crediticio y Morosidad
+		lineageTag: b7a862a6-acc5-4bba-94fe-73755333c858
+
+	measure 'Cartera Castigada' = COALESCE(SUM(Fact_Cartera_Creditos[Monto_Castigado]), 0)
+		formatString: \$#,0.0,,"M"
+		displayFolder: 02. Riesgo Crediticio y Morosidad
+		lineageTag: 0a47cbba-0874-4ead-92cf-e3012d963e24
+
+	measure 'Castigada Año Anterior' = COALESCE(CALCULATE([Cartera Castigada], SAMEPERIODLASTYEAR(Dim_Tiempo[Fecha])), 0)
+		formatString: \$#,0.0,,"M"
+		displayFolder: 02. Riesgo Crediticio y Morosidad
+		lineageTag: 9ab03a24-fdcf-4076-abe7-e57a1a41db7c
+
+	measure 'Días Mora Promedio' = COALESCE(AVERAGE(Fact_Cartera_Creditos[Dias_Mora]), 0)
+		formatString: 0" d"
+		displayFolder: 02. Riesgo Crediticio y Morosidad
+		lineageTag: 16ec302e-cefb-40ce-ac7b-2ebe36a985fc
+
+	measure 'Total Encuestas' = COALESCE(COUNTROWS(Fact_Encuestas_NPS), 0)
+		formatString: #,0
+		displayFolder: 03. Experiencia del Cliente (NPS)
+		lineageTag: 393ce93d-d0d4-44ac-9a00-c18039c592bd
+
+	measure 'Encuestas Año Anterior' = COALESCE(CALCULATE([Total Encuestas], SAMEPERIODLASTYEAR(Dim_Tiempo[Fecha])), 0)
+		formatString: #,0
+		displayFolder: 03. Experiencia del Cliente (NPS)
+		lineageTag: 0e84fa0d-ba9c-4a00-be99-2022397275ea
+
+	measure 'Score NPS' = COALESCE(AVERAGE(Fact_Encuestas_NPS[Valor_NPS]), 0)
+		formatString: 0" pts"
+		displayFolder: 03. Experiencia del Cliente (NPS)
+		lineageTag: 8399044f-7690-4479-a243-b53ef15362f2
+
+	measure '% Promotores' = DIVIDE(CALCULATE([Total Encuestas], Fact_Encuestas_NPS[Clasificacion_NPS] = "Promotor"), [Total Encuestas], 0)
+		formatString: 0.0%
+		displayFolder: 03. Experiencia del Cliente (NPS)
+		lineageTag: 35ff27f1-4a51-4c78-9009-fd6eeae4920b
+
+	measure '% Promotores Año Anterior' = COALESCE(CALCULATE([% Promotores], SAMEPERIODLASTYEAR(Dim_Tiempo[Fecha])), 0)
+		formatString: 0.0%
+		displayFolder: 03. Experiencia del Cliente (NPS)
+		lineageTag: e2e3559f-4713-4781-8bab-b4b8f6e0ec23
+
+	measure '% Pasivos' = DIVIDE(CALCULATE([Total Encuestas], Fact_Encuestas_NPS[Clasificacion_NPS] = "Pasivo"), [Total Encuestas], 0)
+		formatString: 0.0%
+		displayFolder: 03. Experiencia del Cliente (NPS)
+		lineageTag: d00bcd92-5256-4aac-b86c-b87f9a00d9f0
+
+	measure '% Pasivos Año Anterior' = COALESCE(CALCULATE([% Pasivos], SAMEPERIODLASTYEAR(Dim_Tiempo[Fecha])), 0)
+		formatString: 0.0%
+		displayFolder: 03. Experiencia del Cliente (NPS)
+		lineageTag: 43a98e23-bb7f-4c1a-a5fc-4035faf38e51
+
+	measure '% Detractores' = DIVIDE(CALCULATE([Total Encuestas], Fact_Encuestas_NPS[Clasificacion_NPS] = "Detractor"), [Total Encuestas], 0)
+		formatString: 0.0%
+		displayFolder: 03. Experiencia del Cliente (NPS)
+		lineageTag: 9bef711a-8866-47ba-a7c3-d1a0b8c6427b
+
+	measure '% Detractores Año Anterior' = COALESCE(CALCULATE([% Detractores], SAMEPERIODLASTYEAR(Dim_Tiempo[Fecha])), 0)
+		formatString: 0.0%
+		displayFolder: 03. Experiencia del Cliente (NPS)
+		lineageTag: 00abc6be-b674-42f9-b8bb-54f1ae128d03
+
+	measure 'Meta NPS Global' = COALESCE(AVERAGE(Dim_Sucursales[Meta_NPS]), 65)
+		formatString: 0
+		displayFolder: 03. Experiencia del Cliente (NPS)
+		lineageTag: a7d02712-1628-4a25-abc0-cace496e4842
+
+	measure 'Var NPS vs Meta' = [Score NPS] - [Meta NPS Global]
+		formatString: +0" pts";-0" pts";0" pts"
+		displayFolder: 03. Experiencia del Cliente (NPS)
+		lineageTag: 0cf51d37-ea49-46c6-90ad-ea00dbeb1f79
+
+	measure 'Estado Sucursal' = SWITCH(TRUE(), [Índice de Morosidad] <= 0.0315 && [Score NPS] >= 67, "Óptimo", [Índice de Morosidad] <= 0.0360, "Estable", "Alerta")
+		displayFolder: 04. Storytelling, Etiquetas y Formato Condicional
+		lineageTag: 94dd7e36-4bcd-41bf-a802-cede5d8252b9
+
+	measure 'Label Var Cartera' = VAR v = [Var Cartera YoY %] RETURN IF(v >= 0, FORMAT(v, "+0.0%") & " ▲ vs año ant.", FORMAT(v, "0.0%") & " ▼ vs año ant.")
+		displayFolder: 04. Storytelling, Etiquetas y Formato Condicional
+		lineageTag: 18d310fb-378d-4134-8226-bbbf28d46713
+
+	measure 'Label Var Creditos' = VAR v = [Var Créditos YoY %] RETURN IF(v >= 0, FORMAT(v, "+0.0%") & " ▲ vs año ant.", FORMAT(v, "0.0%") & " ▼ vs año ant.")
+		displayFolder: 04. Storytelling, Etiquetas y Formato Condicional
+		lineageTag: 082c1901-7e19-44ea-8dab-4797ab233f8b
+
+	measure 'Label Var Morosidad' = VAR v = [Var Morosidad pp] RETURN IF(v <= 0, FORMAT(v, "0.00%") & " ▼ Mejora", FORMAT(v, "+0.00%") & " ▲ Alerta")
+		displayFolder: 04. Storytelling, Etiquetas y Formato Condicional
+		lineageTag: 6122edb8-d19f-4b46-9cb4-01e973163ac8
+
+	measure 'Label Var Deuda Vencida' = VAR v = [Var Deuda Vencida MoM %] RETURN IF(v <= 0, FORMAT(v, "0.0%") & " ▼ vs mes ant.", FORMAT(v, "+0.0%") & " ▲ vs mes ant.")
+		displayFolder: 04. Storytelling, Etiquetas y Formato Condicional
+		lineageTag: 2a061a49-4ecd-42f4-b78e-60c2a54d6602
+
+	measure 'Label Var NPS Meta' = VAR v = [Var NPS vs Meta] RETURN IF(v >= 0, FORMAT(v, "+0") & " pts ▲ vs meta", FORMAT(v, "0") & " pts ▼ vs meta")
+		displayFolder: 04. Storytelling, Etiquetas y Formato Condicional
+		lineageTag: 09fdc734-4a07-4480-a998-ae29d5cb1518
+
+	measure 'Label Var Provisiones' = VAR v = DIVIDE([Provisiones NIIF 9] - [Provisiones Año Anterior], [Provisiones Año Anterior], 0) RETURN IF(v >= 0, FORMAT(v, "+0.0%") & " ▲ vs año ant.", FORMAT(v, "0.0%") & " ▼ vs año ant.")
+		displayFolder: 04. Storytelling, Etiquetas y Formato Condicional
+		lineageTag: 5048c08f-d2f3-42e1-968a-816c1ec4d5c5
+
+	measure 'Label Var Cobertura' = VAR v = [Cobertura de Riesgo] - [Cobertura Año Anterior] RETURN IF(v >= 0, FORMAT(v, "+0.0%") & " ▲ Mejora", FORMAT(v, "0.0%") & " ▼ Menor")
+		displayFolder: 04. Storytelling, Etiquetas y Formato Condicional
+		lineageTag: 49e91507-9eee-48b4-9aa0-da0abe29a11e
+
+	measure 'Label Var Castigada' = VAR v = DIVIDE([Cartera Castigada] - [Castigada Año Anterior], [Castigada Año Anterior], 0) RETURN IF(v <= 0, FORMAT(v, "0.0%") & " ▼ Mejora", FORMAT(v, "+0.0%") & " ▲ Alerta")
+		displayFolder: 04. Storytelling, Etiquetas y Formato Condicional
+		lineageTag: 8697a9c1-4deb-4b31-a504-b611d885928f
+
+	measure 'Label Var Promotores' = VAR v = [% Promotores] - [% Promotores Año Anterior] RETURN IF(v >= 0, FORMAT(v, "+0.0%") & " ▲ vs año ant.", FORMAT(v, "0.0%") & " ▼ vs año ant.")
+		displayFolder: 04. Storytelling, Etiquetas y Formato Condicional
+		lineageTag: 45c369d9-8b33-4e67-9042-5c1bce8f7b29
+
+	measure 'Label Var Pasivos' = VAR v = [% Pasivos] - [% Pasivos Año Anterior] RETURN FORMAT(v, "+0.0%;-0.0%;0.0%") & " vs año ant."
+		displayFolder: 04. Storytelling, Etiquetas y Formato Condicional
+		lineageTag: 153f45eb-fddf-462e-8eda-25c3fc8d9739
+
+	measure 'Label Var Detractores' = VAR v = [% Detractores] - [% Detractores Año Anterior] RETURN IF(v <= 0, FORMAT(v, "0.0%") & " ▼ Mejora", FORMAT(v, "+0.0%") & " ▲ Alerta")
+		displayFolder: 04. Storytelling, Etiquetas y Formato Condicional
+		lineageTag: eaed6f64-0e6e-4d7c-880a-2c86613ddb90
+
+	measure 'Label Var Encuestas' = VAR v = DIVIDE([Total Encuestas] - [Encuestas Año Anterior], [Encuestas Año Anterior], 0) RETURN IF(v >= 0, FORMAT(v, "+0.0%") & " ▲ vs año ant.", FORMAT(v, "0.0%") & " ▼ vs año ant.")
+		displayFolder: 04. Storytelling, Etiquetas y Formato Condicional
+		lineageTag: c900058e-9175-4186-b3a2-f8612dc19852
+
+	measure HTML_KPI_Banner_P1 =
+			VAR v1 = "$" & FORMAT([Cartera Total] / 1000000, "#,##0.0") & "M"
+			VAR s1 = [Label Var Cartera]
+			VAR c1 = IF([Var Cartera YoY %] >= 0, "#0D9488", "#DC2626")
+			VAR v2 = FORMAT([Créditos Activos], "#,##0")
+			VAR s2 = [Label Var Creditos]
+			VAR c2 = IF([Var Créditos YoY %] >= 0, "#0D9488", "#DC2626")
+			VAR v3 = FORMAT([Índice de Morosidad], "0.00%")
+			VAR s3 = [Label Var Morosidad]
+			VAR c3 = IF([Var Morosidad pp] <= 0, "#0D9488", "#DC2626")
+			VAR v4 = "$" & FORMAT([Deuda Vencida] / 1000000, "#,##0.0") & "M"
+			VAR s4 = [Label Var Deuda Vencida]
+			VAR c4 = IF([Var Deuda Vencida MoM %] <= 0, "#0D9488", "#DC2626")
+			VAR v5 = FORMAT([Score NPS], "0") & " pts"
+			VAR s5 = [Label Var NPS Meta]
+			VAR c5 = IF([Var NPS vs Meta] >= 0, "#0D9488", "#DC2626")
+			VAR css = "<style>*{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',sans-serif;}.wrap{position:fixed;inset:0;width:100%;height:100%;display:grid;grid-template-columns:repeat(5,1fr);gap:10px;padding:2px;}.card{background:#FFFFFF;border:1px solid #E5E7EB;border-radius:8px;padding:9px 12px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 2px 5px rgba(15,44,89,0.06);border-top:3px solid var(--acc);}.top{display:flex;justify-content:space-between;align-items:center;}.ttl{font-size:10.5px;font-weight:600;color:#4B5563;}.ico{font-size:15px;}.val{font-size:22px;font-weight:800;color:#0F2C59;line-height:1.1;margin:2px 0;}.sub{font-size:10.5px;font-weight:600;}</style>"
+			RETURN css & "<div class='wrap'>" &
+			    "<div class='card' style='--acc:#0F2C59'><div class='top'><span class='ttl'>Cartera Total</span><span class='ico'>🏦</span></div><div class='val'>" & v1 & "</div><div class='sub' style='color:" & c1 & "'>" & s1 & "</div></div>" &
+			    "<div class='card' style='--acc:#1D4ED8'><div class='top'><span class='ttl'>Créditos Activos</span><span class='ico'>💳</span></div><div class='val'>" & v2 & "</div><div class='sub' style='color:" & c2 & "'>" & s2 & "</div></div>" &
+			    "<div class='card' style='--acc:#0D9488'><div class='top'><span class='ttl'>Índice de Morosidad</span><span class='ico'>📉</span></div><div class='val'>" & v3 & "</div><div class='sub' style='color:" & c3 & "'>" & s3 & "</div></div>" &
+			    "<div class='card' style='--acc:#D97706'><div class='top'><span class='ttl'>Deuda Vencida</span><span class='ico'>⏰</span></div><div class='val'>" & v4 & "</div><div class='sub' style='color:" & c4 & "'>" & s4 & "</div></div>" &
+			    "<div class='card' style='--acc:#0D9488'><div class='top'><span class='ttl'>Score NPS</span><span class='ico'>💚</span></div><div class='val'>" & v5 & "</div><div class='sub' style='color:" & c5 & "'>" & s5 & "</div></div>" &
+			"</div>"
+		displayFolder: 05. Visuales HTML Content
+		lineageTag: bde060a3-6305-4aa0-a67a-b22b863b5228
+
+	measure HTML_KPI_Banner_P2 =
+			VAR v1 = "$" & FORMAT([Deuda Vencida] / 1000000, "#,##0.0") & "M"
+			VAR s1 = [Label Var Deuda Vencida]
+			VAR c1 = IF([Var Deuda Vencida MoM %] <= 0, "#0D9488", "#DC2626")
+			VAR v2 = FORMAT([Índice de Morosidad], "0.00%")
+			VAR s2 = [Label Var Morosidad]
+			VAR c2 = IF([Var Morosidad pp] <= 0, "#0D9488", "#DC2626")
+			VAR v3 = "$" & FORMAT([Provisiones NIIF 9] / 1000000, "#,##0.0") & "M"
+			VAR s3 = [Label Var Provisiones]
+			VAR v4 = FORMAT([Cobertura de Riesgo], "0.0%")
+			VAR s4 = [Label Var Cobertura]
+			VAR v5 = "$" & FORMAT([Cartera Castigada] / 1000000, "#,##0.0") & "M"
+			VAR s5 = [Label Var Castigada]
+			VAR css = "<style>*{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',sans-serif;}.wrap{position:fixed;inset:0;width:100%;height:100%;display:grid;grid-template-columns:repeat(5,1fr);gap:10px;padding:2px;}.card{background:#FFFFFF;border:1px solid #E5E7EB;border-radius:8px;padding:9px 12px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 2px 5px rgba(15,44,89,0.06);border-top:3px solid var(--acc);}.top{display:flex;justify-content:space-between;align-items:center;}.ttl{font-size:10.5px;font-weight:600;color:#4B5563;}.ico{font-size:15px;}.val{font-size:22px;font-weight:800;color:#0F2C59;line-height:1.1;margin:2px 0;}.sub{font-size:10.5px;font-weight:600;}</style>"
+			RETURN css & "<div class='wrap'>" &
+			    "<div class='card' style='--acc:#D97706'><div class='top'><span class='ttl'>Deuda Vencida Total</span><span class='ico'>⚠️</span></div><div class='val'>" & v1 & "</div><div class='sub' style='color:" & c1 & "'>" & s1 & "</div></div>" &
+			    "<div class='card' style='--acc:#0D9488'><div class='top'><span class='ttl'>Índice Morosidad</span><span class='ico'>📉</span></div><div class='val'>" & v2 & "</div><div class='sub' style='color:" & c2 & "'>" & s2 & "</div></div>" &
+			    "<div class='card' style='--acc:#1D4ED8'><div class='top'><span class='ttl'>Provisiones (NIIF 9)</span><span class='ico'>🏦</span></div><div class='val'>" & v3 & "</div><div class='sub' style='color:#1D4ED8'>" & s3 & "</div></div>" &
+			    "<div class='card' style='--acc:#0D9488'><div class='top'><span class='ttl'>Cobertura de Riesgo</span><span class='ico'>🛡️</span></div><div class='val'>" & v4 & "</div><div class='sub' style='color:#0D9488'>" & s4 & "</div></div>" &
+			    "<div class='card' style='--acc:#DC2626'><div class='top'><span class='ttl'>Cartera Castigada</span><span class='ico'>✂️</span></div><div class='val'>" & v5 & "</div><div class='sub' style='color:#0D9488'>" & s5 & "</div></div>" &
+			"</div>"
+		displayFolder: 05. Visuales HTML Content
+		lineageTag: 7c7da3d2-f4da-4bb1-baa6-511d13a6f040
+
+	measure HTML_KPI_Banner_P3 =
+			VAR v1 = FORMAT([Score NPS], "0") & " pts"
+			VAR s1 = [Label Var NPS Meta]
+			VAR c1 = IF([Var NPS vs Meta] >= 0, "#0D9488", "#DC2626")
+			VAR v2 = FORMAT([% Promotores], "0.0%")
+			VAR s2 = [Label Var Promotores]
+			VAR v3 = FORMAT([% Pasivos], "0.0%")
+			VAR s3 = [Label Var Pasivos]
+			VAR v4 = FORMAT([% Detractores], "0.0%")
+			VAR s4 = [Label Var Detractores]
+			VAR v5 = FORMAT([Total Encuestas], "#,##0")
+			VAR s5 = [Label Var Encuestas]
+			VAR css = "<style>*{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',sans-serif;}.wrap{position:fixed;inset:0;width:100%;height:100%;display:grid;grid-template-columns:repeat(5,1fr);gap:10px;padding:2px;}.card{background:#FFFFFF;border:1px solid #E5E7EB;border-radius:8px;padding:9px 12px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 2px 5px rgba(15,44,89,0.06);border-top:3px solid var(--acc);}.top{display:flex;justify-content:space-between;align-items:center;}.ttl{font-size:10.5px;font-weight:600;color:#4B5563;}.ico{font-size:15px;}.val{font-size:22px;font-weight:800;color:#0F2C59;line-height:1.1;margin:2px 0;}.sub{font-size:10.5px;font-weight:600;}</style>"
+			RETURN css & "<div class='wrap'>" &
+			    "<div class='card' style='--acc:#0D9488'><div class='top'><span class='ttl'>Score NPS Global</span><span class='ico'>💚</span></div><div class='val'>" & v1 & "</div><div class='sub' style='color:" & c1 & "'>" & s1 & "</div></div>" &
+			    "<div class='card' style='--acc:#0D9488'><div class='top'><span class='ttl'>Promotores (9-10)</span><span class='ico'>👍</span></div><div class='val'>" & v2 & "</div><div class='sub' style='color:#0D9488'>" & s2 & "</div></div>" &
+			    "<div class='card' style='--acc:#D97706'><div class='top'><span class='ttl'>Pasivos (7-8)</span><span class='ico'>😐</span></div><div class='val'>" & v3 & "</div><div class='sub' style='color:#6B7280'>" & s3 & "</div></div>" &
+			    "<div class='card' style='--acc:#DC2626'><div class='top'><span class='ttl'>Detractores (0-6)</span><span class='ico'>⚠️</span></div><div class='val'>" & v4 & "</div><div class='sub' style='color:#0D9488'>" & s4 & "</div></div>" &
+			    "<div class='card' style='--acc:#1D4ED8'><div class='top'><span class='ttl'>Encuestas Respondidas</span><span class='ico'>📋</span></div><div class='val'>" & v5 & "</div><div class='sub' style='color:#0D9488'>" & s5 & "</div></div>" &
+			"</div>"
+		displayFolder: 05. Visuales HTML Content
+		lineageTag: 763c513a-1edb-4cc5-8e2f-682679cd8028
+
+	measure HTML_Donut_Cartera_P1 =
+			VAR tot = [Cartera Total]
+			VAR vHip = CALCULATE([Cartera Total], Dim_Productos[Producto] = "Hipotecario")
+			VAR vCon = CALCULATE([Cartera Total], Dim_Productos[Producto] = "Consumo")
+			VAR vPym = CALCULATE([Cartera Total], Dim_Productos[Producto] = "PyME")
+			VAR vTar = CALCULATE([Cartera Total], Dim_Productos[Producto] = "Tarjetas")
+			VAR pHip = DIVIDE(vHip, tot, 0)
+			VAR pCon = DIVIDE(vCon, tot, 0)
+			VAR pPym = DIVIDE(vPym, tot, 0)
+			VAR pTar = DIVIDE(vTar, tot, 0)
+			VAR circ = 314
+			VAR dHip = INT(ROUND(pHip * circ, 0))
+			VAR dCon = INT(ROUND(pCon * circ, 0))
+			VAR dPym = INT(ROUND(pPym * circ, 0))
+			VAR dTar = MAX(0, circ - dHip - dCon - dPym)
+			VAR oCon = -dHip
+			VAR oPym = -(dHip + dCon)
+			VAR oTar = -(dHip + dCon + dPym)
+			VAR totTxt = "$" & FORMAT(tot / 1000000, "#,##0.0") & "M"
+			VAR css = "<style>*{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',sans-serif;}.box{position:fixed;inset:0;width:100%;height:100%;background:#FFFFFF;border:1px solid #E5E7EB;border-radius:8px;padding:10px 14px;display:flex;flex-direction:column;box-shadow:0 2px 5px rgba(15,44,89,0.05);}.hdr{font-size:12px;font-weight:700;color:#0F2C59;margin-bottom:4px;}.body{flex:1;display:flex;align-items:center;justify-content:space-between;gap:10px;}.svg-wrap{position:relative;width:166px;height:166px;flex-shrink:0;}.center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;}.c-val{font-size:18px;font-weight:800;color:#0F2C59;line-height:1.1;}.c-lbl{font-size:11px;font-weight:600;color:#6B7280;margin-top:2px;}.leg{flex:1;display:flex;flex-direction:column;gap:9px;}.li{display:flex;align-items:center;justify-content:space-between;font-size:11px;color:#374151;}.li-l{display:flex;align-items:center;gap:7px;font-weight:600;}.dot{width:9px;height:9px;border-radius:50%;display:inline-block;}.pct{font-weight:700;color:#0F2C59;}</style>"
+			VAR svg = "<svg viewBox='0 0 140 140' width='166' height='166' style='transform:rotate(-90deg)'>" &
+			    "<circle cx='70' cy='70' r='50' fill='none' stroke='#F1F5F9' stroke-width='22'/>" &
+			    "<circle cx='70' cy='70' r='50' fill='none' stroke='#0F2C59' stroke-width='22' stroke-dasharray='" & dHip & " " & circ & "' stroke-dashoffset='0'/>" &
+			    "<circle cx='70' cy='70' r='50' fill='none' stroke='#1D4ED8' stroke-width='22' stroke-dasharray='" & dCon & " " & circ & "' stroke-dashoffset='" & oCon & "'/>" &
+			    "<circle cx='70' cy='70' r='50' fill='none' stroke='#0D9488' stroke-width='22' stroke-dasharray='" & dPym & " " & circ & "' stroke-dashoffset='" & oPym & "'/>" &
+			    "<circle cx='70' cy='70' r='50' fill='none' stroke='#D97706' stroke-width='22' stroke-dasharray='" & dTar & " " & circ & "' stroke-dashoffset='" & oTar & "'/>" &
+			"</svg>"
+			RETURN css & "<div class='box'><div class='hdr'>Distribución de Cartera por Producto</div><div class='body'><div class='svg-wrap'>" & svg & "<div class='center'><div class='c-val'>" & totTxt & "</div><div class='c-lbl'>Total</div></div></div><div class='leg'>" &
+			    "<div class='li'><span class='li-l'><span class='dot' style='background:#0F2C59'></span>Hipotecario</span><span class='pct'>" & FORMAT(pHip, "0%") & "</span></div>" &
+			    "<div class='li'><span class='li-l'><span class='dot' style='background:#1D4ED8'></span>Consumo</span><span class='pct'>" & FORMAT(pCon, "0%") & "</span></div>" &
+			    "<div class='li'><span class='li-l'><span class='dot' style='background:#0D9488'></span>PyME</span><span class='pct'>" & FORMAT(pPym, "0%") & "</span></div>" &
+			    "<div class='li'><span class='li-l'><span class='dot' style='background:#D97706'></span>Tarjetas</span><span class='pct'>" & FORMAT(pTar, "0%") & "</span></div>" &
+			"</div></div></div>"
+		displayFolder: 05. Visuales HTML Content
+		lineageTag: dd9a9ae1-3f18-41d5-ac99-c3ba0810eca6
+
+	measure HTML_Tabla_Sucursales_P1 =
+			VAR maxC = MAXX(ALLSELECTED(Dim_Sucursales[Sucursal]), [Cartera Total])
+			VAR maxM = MAXX(ALLSELECTED(Dim_Sucursales[Sucursal]), [Índice de Morosidad])
+			VAR rowsHtml = CONCATENATEX(
+			    VALUES(Dim_Sucursales[Sucursal]),
+			    VAR c = [Cartera Total]
+			    VAR m = [Índice de Morosidad]
+			    VAR n = [Score NPS]
+			    VAR est = [Estado Sucursal]
+			    VAR wC = INT(ROUND(DIVIDE(c, maxC, 0) * 100, 0))
+			    VAR wM = INT(ROUND(DIVIDE(m, maxM, 0) * 100, 0))
+			    VAR colM = IF(m <= 0.0315, "#0D9488", IF(m <= 0.0360, "#D97706", "#DC2626"))
+			    VAR bgE = SWITCH(est, "Óptimo", "#D1FAE5", "Estable", "#FEF3C7", "#FEE2E2")
+			    VAR fgE = SWITCH(est, "Óptimo", "#065F46", "Estable", "#92400E", "#991B1B")
+			    RETURN "<tr>" &
+			        "<td class='lbl'>" & Dim_Sucursales[Sucursal] & "</td>" &
+			        "<td><div class='bar-cell'><div class='bar-bg'><div class='bar-fill' style='width:" & wC & "%;background:#1D4ED8'></div></div><span class='num'>$" & FORMAT(c/1000000, "#,##0.0") & "M</span></div></td>" &
+			        "<td><div class='bar-cell'><div class='bar-bg'><div class='bar-fill' style='width:" & wM & "%;background:" & colM & "'></div></div><span class='num'>" & FORMAT(m, "0.00%") & "</span></div></td>" &
+			        "<td class='ctr'>" & FORMAT(n, "0") & "</td>" &
+			        "<td class='ctr'><span class='pill' style='background:" & bgE & ";color:" & fgE & "'>" & est & "</span></td>" &
+			    "</tr>",
+			    "", [Cartera Total], DESC
+			)
+			VAR css = "<style>*{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',sans-serif;}.box{position:fixed;inset:0;width:100%;height:100%;background:#FFFFFF;border:1px solid #E5E7EB;border-radius:8px;padding:10px 14px;display:flex;flex-direction:column;box-shadow:0 2px 5px rgba(15,44,89,0.05);}.hdr{font-size:12px;font-weight:700;color:#0F2C59;margin-bottom:8px;}table{width:100%;border-collapse:collapse;font-size:11px;}th{text-align:left;color:#374151;font-weight:700;padding:5px 6px;border-bottom:1.5px solid #CBD5E1;font-size:10.5px;}td{padding:6px 6px;border-bottom:1px solid #F1F5F9;color:#1F2937;}.lbl{font-weight:600;color:#0F2C59;}.ctr{text-align:center;font-weight:600;}.bar-cell{display:flex;align-items:center;gap:6px;}.bar-bg{flex:1;height:10px;background:#F1F5F9;border-radius:3px;overflow:hidden;}.bar-fill{height:100%;border-radius:3px;}.num{min-width:48px;text-align:right;font-weight:600;color:#0F2C59;font-size:10.5px;}.pill{display:inline-block;padding:2px 10px;border-radius:12px;font-size:10px;font-weight:700;}tfoot td{border-top:1.5px solid #94A3B8;border-bottom:none;font-weight:700;color:#0F2C59;padding-top:7px;}</style>"
+			RETURN css & "<div class='box'><div class='hdr'>Detalle por Sucursal y Riesgo</div><table><thead><tr><th>Sucursal</th><th>Cartera ($M)</th><th>Morosidad %</th><th style='text-align:center'>NPS</th><th style='text-align:center'>Estado</th></tr></thead><tbody>" & rowsHtml & "</tbody><tfoot><tr><td>Total</td><td style='text-align:right'>$ " & FORMAT([Cartera Total]/1000000, "#,##0.0") & "M</td><td style='text-align:right'>" & FORMAT([Índice de Morosidad], "0.00%") & "</td><td class='ctr'>" & FORMAT([Score NPS], "0") & "</td><td></td></tr></tfoot></table></div>"
+		displayFolder: 05. Visuales HTML Content
+		lineageTag: a7403835-3672-4565-81a8-4ec6e5c69d96
+
+	measure HTML_Matriz_Riesgo_P2 =
+			VAR rowsHtml = CONCATENATEX(
+			    VALUES(Dim_Riesgo_Mora[Nivel_Riesgo]),
+			    VAR nr = Dim_Riesgo_Mora[Nivel_Riesgo]
+			    VAR mnt = [Cartera Total]
+			    VAR cli = [Créditos Activos]
+			    VAR mor = [Índice de Morosidad]
+			    VAR bg = SWITCH(nr, "Bajo", "#86EFAC", "Medio", "#FDE047", "Alto", "#FB923C", "#DC2626")
+			    VAR fg = IF(nr = "Crítico", "#FFFFFF", "#0F2C59")
+			    RETURN "<tr>" &
+			        "<td class='lbl'>" & nr & "</td>" &
+			        "<td class='hm' style='background:" & bg & ";color:" & fg & "'>$" & FORMAT(mnt/1000000, "#,##0.0") & "M</td>" &
+			        "<td class='hm' style='background:" & bg & ";color:" & fg & "'>" & FORMAT(cli, "#,##0") & "</td>" &
+			        "<td class='hm' style='background:" & bg & ";color:" & fg & "'>" & FORMAT(mor, "0.0%") & "</td>" &
+			        "<td class='hm' style='background:" & bg & ";color:" & fg & "'>" & nr & "</td>" &
+			    "</tr>",
+			    "", CALCULATE(MIN(Dim_Riesgo_Mora[ID_Riesgo])), ASC
+			)
+			VAR css = "<style>*{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',sans-serif;}.box{position:fixed;inset:0;width:100%;height:100%;background:#FFFFFF;border:1px solid #E5E7EB;border-radius:8px;padding:10px 12px;display:flex;flex-direction:column;box-shadow:0 2px 5px rgba(15,44,89,0.05);}.hdr{font-size:11.5px;font-weight:700;color:#0F2C59;margin-bottom:8px;}table{width:100%;border-collapse:separate;border-spacing:3px;font-size:10.5px;}th{color:#374151;font-weight:700;padding:4px;text-align:center;font-size:10px;}.lbl{font-weight:600;color:#0F2C59;text-align:left;padding:6px 4px;}.hm{text-align:center;font-weight:700;padding:7px 4px;border-radius:4px;}</style>"
+			RETURN css & "<div class='box'><div class='hdr'>Matriz de Riesgo por Score Crediticio</div><table><thead><tr><th style='text-align:left'>Nivel</th><th>Monto ($M)</th><th>Créditos</th><th>Mora %</th><th>Severidad</th></tr></thead><tbody>" & rowsHtml & "</tbody></table></div>"
+		displayFolder: 05. Visuales HTML Content
+		lineageTag: 1e5fce3f-e971-4499-b033-6a6181b0937b
+
+	measure HTML_Tabla_Mora_Critica_P2 =
+			VAR maxD = MAXX(ALLSELECTED(Dim_Productos[Descripcion]), CALCULATE([Deuda Vencida], Dim_Riesgo_Mora[Tramo_Mora] = "+90 días"))
+			VAR rowsHtml = CONCATENATEX(
+			    VALUES(Dim_Productos[Descripcion]),
+			    VAR dv = CALCULATE([Deuda Vencida], Dim_Riesgo_Mora[Tramo_Mora] = "+90 días")
+			    VAR dm = CALCULATE([Días Mora Promedio], Dim_Riesgo_Mora[Tramo_Mora] = "+90 días")
+			    VAR pr = CALCULATE([Provisiones NIIF 9], Dim_Riesgo_Mora[Tramo_Mora] = "+90 días")
+			    VAR wD = INT(ROUND(DIVIDE(dv, maxD, 0) * 100, 0))
+			    VAR badge = IF(dv >= maxD * 0.65, "Crítico", IF(dv >= maxD * 0.35, "Alto", "Medio"))
+			    VAR bgB = SWITCH(badge, "Crítico", "#DC2626", "Alto", "#EA580C", "#EAB308")
+			    RETURN IF(dv > 0, "<tr>" &
+			        "<td class='lbl'>" & Dim_Productos[Descripcion] & "</td>" &
+			        "<td><div class='bar-cell'><div class='bar-bg'><div class='bar-fill' style='width:" & wD & "%;background:#EF4444'></div></div><span class='num'>$" & FORMAT(dv/1000000, "#,##0.0") & "M</span></div></td>" &
+			        "<td class='ctr'>" & FORMAT(dm, "0") & " d</td>" &
+			        "<td class='ctr'>$" & FORMAT(pr/1000000, "#,##0.0") & "M</td>" &
+			        "<td class='ctr'><span class='pill' style='background:" & bgB & ";color:#FFFFFF'>" & badge & "</span></td>" &
+			    "</tr>", ""),
+			    "", CALCULATE([Deuda Vencida], Dim_Riesgo_Mora[Tramo_Mora] = "+90 días"), DESC
+			)
+			VAR totDV = CALCULATE([Deuda Vencida], Dim_Riesgo_Mora[Tramo_Mora] = "+90 días")
+			VAR css = "<style>*{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',sans-serif;}.box{position:fixed;inset:0;width:100%;height:100%;background:#FFFFFF;border:1px solid #E5E7EB;border-radius:8px;padding:10px 14px;display:flex;flex-direction:column;box-shadow:0 2px 5px rgba(15,44,89,0.05);}.hdr{font-size:12px;font-weight:700;color:#0F2C59;margin-bottom:8px;}table{width:100%;border-collapse:collapse;font-size:11px;}th{text-align:left;color:#374151;font-weight:700;padding:5px 6px;border-bottom:1.5px solid #CBD5E1;font-size:10.5px;}td{padding:6px 6px;border-bottom:1px solid #F1F5F9;color:#1F2937;}.lbl{font-weight:600;color:#0F2C59;}.ctr{text-align:center;font-weight:600;}.bar-cell{display:flex;align-items:center;gap:6px;}.bar-bg{flex:1;height:10px;background:#FEE2E2;border-radius:3px;overflow:hidden;}.bar-fill{height:100%;border-radius:3px;}.num{min-width:46px;text-align:right;font-weight:700;color:#991B1B;font-size:10.5px;}.pill{display:inline-block;padding:2px 10px;border-radius:12px;font-size:10px;font-weight:700;}tfoot td{border-top:1.5px solid #94A3B8;border-bottom:none;font-weight:700;color:#0F2C59;padding-top:7px;}</style>"
+			RETURN css & "<div class='box'><div class='hdr'>Top Clientes / Segmentos en Mora Crítica (+90 días)</div><table><thead><tr><th>Segmento / Producto</th><th>Saldo Vencido</th><th style='text-align:center'>Días Mora</th><th style='text-align:center'>Provisión</th><th style='text-align:center'>Nivel Riesgo</th></tr></thead><tbody>" & rowsHtml & "</tbody><tfoot><tr><td>Total Mora +90d</td><td style='text-align:right'>$" & FORMAT(totDV/1000000, "#,##0.0") & "M</td><td></td><td></td><td></td></tr></tfoot></table></div>"
+		displayFolder: 05. Visuales HTML Content
+		lineageTag: 4cbc7a9f-1c1e-43c0-a828-f821f0cb1b77
+
+	measure HTML_Tabla_Ranking_NPS_P3 =
+			VAR rowsHtml = CONCATENATEX(
+			    VALUES(Dim_Sucursales[Sucursal]),
+			    VAR enc = [Total Encuestas]
+			    VAR prom = [% Promotores]
+			    VAR det = [% Detractores]
+			    VAR nps = [Score NPS]
+			    VAR est = [Estado Sucursal]
+			    VAR wP = INT(ROUND(prom * 100, 0))
+			    VAR wD = INT(ROUND(MIN(det * 400, 100), 0))
+			    VAR colN = IF(nps >= 68, "#0D9488", IF(nps >= 62, "#D97706", "#DC2626"))
+			    VAR bgE = SWITCH(est, "Óptimo", "#D1FAE5", "Estable", "#FEF3C7", "#FEE2E2")
+			    VAR fgE = SWITCH(est, "Óptimo", "#065F46", "Estable", "#92400E", "#991B1B")
+			    RETURN "<tr>" &
+			        "<td class='lbl'>" & Dim_Sucursales[Sucursal] & "</td>" &
+			        "<td class='ctr'>" & FORMAT(enc, "#,##0") & "</td>" &
+			        "<td><div class='bar-cell'><div class='bar-bg'><div class='bar-fill' style='width:" & wP & "%;background:#1D4ED8'></div></div><span class='num'>" & FORMAT(prom, "0.0%") & "</span></div></td>" &
+			        "<td><div class='bar-cell'><div class='bar-bg'><div class='bar-fill' style='width:" & wD & "%;background:#DC2626'></div></div><span class='num'>" & FORMAT(det, "0.0%") & "</span></div></td>" &
+			        "<td class='ctr' style='color:" & colN & ";font-weight:800'>" & FORMAT(nps, "0") & " pts</td>" &
+			        "<td class='ctr'><span class='pill' style='background:" & bgE & ";color:" & fgE & "'>" & est & "</span></td>" &
+			    "</tr>",
+			    "", [Score NPS], DESC
+			)
+			VAR css = "<style>*{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',sans-serif;}.box{position:fixed;inset:0;width:100%;height:100%;background:#FFFFFF;border:1px solid #E5E7EB;border-radius:8px;padding:10px 14px;display:flex;flex-direction:column;box-shadow:0 2px 5px rgba(15,44,89,0.05);}.hdr{font-size:12px;font-weight:700;color:#0F2C59;margin-bottom:8px;}table{width:100%;border-collapse:collapse;font-size:11px;}th{text-align:left;color:#374151;font-weight:700;padding:5px 5px;border-bottom:1.5px solid #CBD5E1;font-size:10px;}td{padding:6px 5px;border-bottom:1px solid #F1F5F9;color:#1F2937;}.lbl{font-weight:600;color:#0F2C59;}.ctr{text-align:center;font-weight:600;}.bar-cell{display:flex;align-items:center;gap:5px;}.bar-bg{flex:1;height:10px;background:#F1F5F9;border-radius:3px;overflow:hidden;}.bar-fill{height:100%;border-radius:3px;}.num{min-width:38px;text-align:right;font-weight:600;color:#0F2C59;font-size:10px;}.pill{display:inline-block;padding:2px 9px;border-radius:12px;font-size:10px;font-weight:700;}tfoot td{border-top:1.5px solid #94A3B8;border-bottom:none;font-weight:700;color:#0F2C59;padding-top:7px;}</style>"
+			RETURN css & "<div class='box'><div class='hdr'>Ranking de NPS y Satisfacción por Sucursal</div><table><thead><tr><th>Sucursal</th><th style='text-align:center'>Encuestas</th><th>% Promotores</th><th>% Detractores</th><th style='text-align:center'>Score NPS</th><th style='text-align:center'>Estado</th></tr></thead><tbody>" & rowsHtml & "</tbody><tfoot><tr><td>Total General</td><td class='ctr'>" & FORMAT([Total Encuestas], "#,##0") & "</td><td style='text-align:right'>" & FORMAT([% Promotores], "0.0%") & "</td><td style='text-align:right'>" & FORMAT([% Detractores], "0.0%") & "</td><td class='ctr'>" & FORMAT([Score NPS], "0") & " pts</td><td></td></tr></tfoot></table></div>"
+		displayFolder: 05. Visuales HTML Content
+		lineageTag: 2b1defa5-d4e2-414d-a84c-954510745cd1
+
+	measure HTML_TT_1_Desembolsos =
+			VAR mes = COALESCE(SELECTEDVALUE(Dim_Tiempo[Mes_Nombre]), "Período Seleccionado")
+			VAR ratio = DIVIDE([Total Recuperación], [Total Desembolsos], 0)
+			VAR cart = "$" & FORMAT([Cartera Total] / 1000000, "#,##0.0") & "M"
+			VAR cred = FORMAT([Créditos Activos], "#,##0")
+			VAR mora = FORMAT([Índice de Morosidad], "0.00%")
+			VAR insight = IF(ratio >= 0.65, "✅ Flujo saludable: la recuperación cubre el " & FORMAT(ratio, "0.0%") & " de los desembolsos del mes.", "⚠️ Atención: los desembolsos superan ampliamente la recuperación (" & FORMAT(ratio, "0.0%") & ").")
+			VAR css = "<style>*{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',sans-serif;}.card{position:fixed;inset:0;width:100%;height:100%;background:#FFFFFF;border:1px solid #CBD5E1;border-top:4px solid var(--acc);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;justify-content:space-between;}.hdr{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #F1F5F9;padding-bottom:6px;}.ttl{font-size:13px;font-weight:800;color:#0F2C59;}.tag{font-size:10px;font-weight:700;padding:2px 8px;border-radius:10px;background:#EFF6FF;color:#1D4ED8;}.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0;}.kpi{background:#F8FAFC;border:1px solid #E2E8F0;border-radius:7px;padding:6px 8px;}.kl{font-size:10px;color:#475569;font-weight:600;}.kv{font-size:15px;font-weight:800;color:#0F2C59;margin-top:2px;}.story{background:#F0FDFA;border-left:3px solid #0D9488;padding:7px 9px;border-radius:4px;font-size:10.5px;color:#134E4A;line-height:1.35;}</style>"
+			RETURN css & "<div class='card' style='--acc:#1D4ED8'><div class='hdr'><span class='ttl'>📅 " & mes & "</span><span class='tag'>Flujo de Cartera</span></div><div class='grid'>" &
+			    "<div class='kpi'><div class='kl'>🔄 Ratio Recup./Desemb.</div><div class='kv'>" & FORMAT(ratio, "0.0%") & "</div></div>" &
+			    "<div class='kpi'><div class='kl'>🏦 Cartera Activa</div><div class='kv'>" & cart & "</div></div>" &
+			    "<div class='kpi'><div class='kl'>💳 Créditos Activos</div><div class='kv'>" & cred & "</div></div>" &
+			    "<div class='kpi'><div class='kl'>📉 Morosidad Mes</div><div class='kv'>" & mora & "</div></div>" &
+			"</div><div class='story'>" & insight & "</div></div>"
+		displayFolder: 06. Tooltips Narrativos y Autor
+		lineageTag: dd4eb8e4-efcc-4194-a976-c65351b71a1a
+
+	measure HTML_TT_2_Productos =
+			VAR prod = COALESCE(SELECTEDVALUE(Dim_Productos[Producto]), "Portafolio Global")
+			VAR tasa = COALESCE(AVERAGE(Dim_Productos[Tasa_Interes_Anual]), 0)
+			VAR plazo = COALESCE(AVERAGE(Dim_Productos[Plazo_Meses_Prom]), 0)
+			VAR mora = [Índice de Morosidad]
+			VAR cred = FORMAT([Créditos Activos], "#,##0")
+			VAR insight = "💡 " & prod & " opera con tasa prom. de " & FORMAT(tasa, "0.0%") & " a " & FORMAT(plazo, "0") & " meses y morosidad de " & FORMAT(mora, "0.00%") & "."
+			VAR css = "<style>*{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',sans-serif;}.card{position:fixed;inset:0;width:100%;height:100%;background:#FFFFFF;border:1px solid #CBD5E1;border-top:4px solid var(--acc);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;justify-content:space-between;}.hdr{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #F1F5F9;padding-bottom:6px;}.ttl{font-size:13px;font-weight:800;color:#0F2C59;}.tag{font-size:10px;font-weight:700;padding:2px 8px;border-radius:10px;background:#EFF6FF;color:#1D4ED8;}.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0;}.kpi{background:#F8FAFC;border:1px solid #E2E8F0;border-radius:7px;padding:6px 8px;}.kl{font-size:10px;color:#475569;font-weight:600;}.kv{font-size:15px;font-weight:800;color:#0F2C59;margin-top:2px;}.story{background:#F0FDFA;border-left:3px solid #0D9488;padding:7px 9px;border-radius:4px;font-size:10.5px;color:#134E4A;line-height:1.35;}</style>"
+			RETURN css & "<div class='card' style='--acc:#0F2C59'><div class='hdr'><span class='ttl'>📦 " & prod & "</span><span class='tag'>Perfil Financiero</span></div><div class='grid'>" &
+			    "<div class='kpi'><div class='kl'>📈 Tasa Interés Anual</div><div class='kv'>" & FORMAT(tasa, "0.0%") & "</div></div>" &
+			    "<div class='kpi'><div class='kl'>⏳ Plazo Promedio</div><div class='kv'>" & FORMAT(plazo, "0") & " meses</div></div>" &
+			    "<div class='kpi'><div class='kl'>📉 Morosidad Producto</div><div class='kv'>" & FORMAT(mora, "0.00%") & "</div></div>" &
+			    "<div class='kpi'><div class='kl'>👥 Créditos Activos</div><div class='kv'>" & cred & "</div></div>" &
+			"</div><div class='story'>" & insight & "</div></div>"
+		displayFolder: 06. Tooltips Narrativos y Autor
+		lineageTag: 36ffaec8-ac7e-4888-8e73-70ba91364a57
+
+	measure HTML_TT_3_Antiguedad =
+			VAR tramo = COALESCE(SELECTEDVALUE(Dim_Riesgo_Mora[Tramo_Mora]), "Tramo Vencido")
+			VAR dias = FORMAT([Días Mora Promedio], "0") & " días"
+			VAR prov = "$" & FORMAT([Provisiones NIIF 9] / 1000000, "#,##0.0") & "M"
+			VAR cob = FORMAT([Cobertura de Riesgo], "0.0%")
+			VAR calif = COALESCE(SELECTEDVALUE(Dim_Riesgo_Mora[Calificacion_Riesgo]), "B-E")
+			VAR insight = "🛡️ Tramo " & tramo & " (Calificación " & calif & "): cobertura prudencial NIIF 9 de " & cob & " sobre la deuda vencida."
+			VAR css = "<style>*{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',sans-serif;}.card{position:fixed;inset:0;width:100%;height:100%;background:#FFFFFF;border:1px solid #CBD5E1;border-top:4px solid var(--acc);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;justify-content:space-between;}.hdr{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #F1F5F9;padding-bottom:6px;}.ttl{font-size:13px;font-weight:800;color:#0F2C59;}.tag{font-size:10px;font-weight:700;padding:2px 8px;border-radius:10px;background:#EFF6FF;color:#1D4ED8;}.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0;}.kpi{background:#F8FAFC;border:1px solid #E2E8F0;border-radius:7px;padding:6px 8px;}.kl{font-size:10px;color:#475569;font-weight:600;}.kv{font-size:15px;font-weight:800;color:#0F2C59;margin-top:2px;}.story{background:#F0FDFA;border-left:3px solid #0D9488;padding:7px 9px;border-radius:4px;font-size:10.5px;color:#134E4A;line-height:1.35;}</style>"
+			RETURN css & "<div class='card' style='--acc:#EA580C'><div class='hdr'><span class='ttl'>⏰ Mora: " & tramo & "</span><span class='tag'>Riesgo NIIF 9</span></div><div class='grid'>" &
+			    "<div class='kpi'><div class='kl'>📆 Días Mora Prom.</div><div class='kv'>" & dias & "</div></div>" &
+			    "<div class='kpi'><div class='kl'>🏦 Provisiones NIIF 9</div><div class='kv'>" & prov & "</div></div>" &
+			    "<div class='kpi'><div class='kl'>🛡️ Cobertura Riesgo</div><div class='kv'>" & cob & "</div></div>" &
+			    "<div class='kpi'><div class='kl'>🏷️ Calificación</div><div class='kv'>" & calif & "</div></div>" &
+			"</div><div class='story'>" & insight & "</div></div>"
+		displayFolder: 06. Tooltips Narrativos y Autor
+		lineageTag: ede8e91f-6a4b-4bdc-8202-c9af44cf7fda
+
+	measure HTML_TT_4_Mora_Productos =
+			VAR prod = COALESCE(SELECTEDVALUE(Dim_Productos[Producto]), "Todos los Créditos")
+			VAR dv = "$" & FORMAT([Deuda Vencida] / 1000000, "#,##0.0") & "M"
+			VAR prov = "$" & FORMAT([Provisiones NIIF 9] / 1000000, "#,##0.0") & "M"
+			VAR cast = "$" & FORMAT([Cartera Castigada] / 1000000, "#,##0.0") & "M"
+			VAR cob = FORMAT([Cobertura de Riesgo], "0.0%")
+			VAR insight = "🔍 En " & prod & ", las provisiones NIIF 9 (" & prov & ") respaldan el " & cob & " de la deuda vencida (" & dv & ")."
+			VAR css = "<style>*{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',sans-serif;}.card{position:fixed;inset:0;width:100%;height:100%;background:#FFFFFF;border:1px solid #CBD5E1;border-top:4px solid var(--acc);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;justify-content:space-between;}.hdr{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #F1F5F9;padding-bottom:6px;}.ttl{font-size:13px;font-weight:800;color:#0F2C59;}.tag{font-size:10px;font-weight:700;padding:2px 8px;border-radius:10px;background:#EFF6FF;color:#1D4ED8;}.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0;}.kpi{background:#F8FAFC;border:1px solid #E2E8F0;border-radius:7px;padding:6px 8px;}.kl{font-size:10px;color:#475569;font-weight:600;}.kv{font-size:15px;font-weight:800;color:#0F2C59;margin-top:2px;}.story{background:#F0FDFA;border-left:3px solid #0D9488;padding:7px 9px;border-radius:4px;font-size:10.5px;color:#134E4A;line-height:1.35;}</style>"
+			RETURN css & "<div class='card' style='--acc:#DC2626'><div class='hdr'><span class='ttl'>⚠️ Riesgo: " & prod & "</span><span class='tag'>Severidad</span></div><div class='grid'>" &
+			    "<div class='kpi'><div class='kl'>💸 Deuda Vencida</div><div class='kv'>" & dv & "</div></div>" &
+			    "<div class='kpi'><div class='kl'>🏦 Provisiones NIIF 9</div><div class='kv'>" & prov & "</div></div>" &
+			    "<div class='kpi'><div class='kl'>✂️ Cartera Castigada</div><div class='kv'>" & cast & "</div></div>" &
+			    "<div class='kpi'><div class='kl'>🛡️ Cobertura</div><div class='kv'>" & cob & "</div></div>" &
+			"</div><div class='story'>" & insight & "</div></div>"
+		displayFolder: 06. Tooltips Narrativos y Autor
+		lineageTag: 318a0325-b225-4b1c-80bf-3dfca758bddd
+
+	measure HTML_TT_5_Canales_NPS =
+			VAR canal = COALESCE(SELECTEDVALUE(Dim_Canales[Canal]), "Todos los Canales")
+			VAR nps = [Score NPS]
+			VAR meta = COALESCE(AVERAGE(Dim_Canales[Meta_NPS]), 65)
+			VAR hrs = COALESCE(AVERAGE(Fact_Encuestas_NPS[Tiempo_Respuesta_Hrs]), 0)
+			VAR prom = FORMAT([% Promotores], "0.0%")
+			VAR det = FORMAT([% Detractores], "0.0%")
+			VAR insight = IF(nps >= meta, "🌟 " & canal & " supera su meta de " & FORMAT(meta, "0") & " pts con respuesta promedio de " & FORMAT(hrs, "0.0") & " hrs.", "📌 " & canal & " está por debajo de su meta (" & FORMAT(meta, "0") & " pts); priorizar reducción de tiempos (" & FORMAT(hrs, "0.0") & " hrs).")
+			VAR css = "<style>*{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',sans-serif;}.card{position:fixed;inset:0;width:100%;height:100%;background:#FFFFFF;border:1px solid #CBD5E1;border-top:4px solid var(--acc);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;justify-content:space-between;}.hdr{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #F1F5F9;padding-bottom:6px;}.ttl{font-size:13px;font-weight:800;color:#0F2C59;}.tag{font-size:10px;font-weight:700;padding:2px 8px;border-radius:10px;background:#EFF6FF;color:#1D4ED8;}.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0;}.kpi{background:#F8FAFC;border:1px solid #E2E8F0;border-radius:7px;padding:6px 8px;}.kl{font-size:10px;color:#475569;font-weight:600;}.kv{font-size:15px;font-weight:800;color:#0F2C59;margin-top:2px;}.story{background:#F0FDFA;border-left:3px solid #0D9488;padding:7px 9px;border-radius:4px;font-size:10.5px;color:#134E4A;line-height:1.35;}</style>"
+			RETURN css & "<div class='card' style='--acc:#0D9488'><div class='hdr'><span class='ttl'>📱 Canal: " & canal & "</span><span class='tag'>Voz del Cliente</span></div><div class='grid'>" &
+			    "<div class='kpi'><div class='kl'>⏱️ Tiempo Respuesta</div><div class='kv'>" & FORMAT(hrs, "0.0") & " hrs</div></div>" &
+			    "<div class='kpi'><div class='kl'>🎯 Score vs Meta</div><div class='kv'>" & FORMAT(nps, "0") & " / " & FORMAT(meta, "0") & "</div></div>" &
+			    "<div class='kpi'><div class='kl'>👍 Promotores</div><div class='kv'>" & prom & "</div></div>" &
+			    "<div class='kpi'><div class='kl'>⚠️ Detractores</div><div class='kv'>" & det & "</div></div>" &
+			"</div><div class='story'>" & insight & "</div></div>"
+		displayFolder: 06. Tooltips Narrativos y Autor
+		lineageTag: 2922d260-2239-4480-b42c-ea2d3268e2e5
+
+	measure HTML_Pagina_Autor_JPV =
+			VAR css = "<style>*{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',sans-serif;}.wrap{position:fixed;inset:0;width:100%;height:100%;background:#F3F4F6;padding:12px;display:flex;flex-direction:column;}.card{background:#FFFFFF;border:2px solid #0F2C59;border-radius:12px;padding:22px 26px;box-shadow:6px 6px 0px #0F2C59;flex:1;display:flex;flex-direction:column;justify-content:space-between;}.top{display:flex;align-items:center;gap:18px;border-bottom:2px solid #E5E7EB;padding-bottom:14px;}.av{width:88px;height:88px;border-radius:50%;border:3px solid #0F2C59;box-shadow:4px 4px 0px #0D9488;object-fit:cover;}.name{font-size:25px;font-weight:800;color:#0F2C59;margin-bottom:6px;}.badges{display:flex;flex-wrap:wrap;gap:6px;}.b{font-size:11.5px;font-weight:700;padding:3px 10px;border-radius:6px;}.b1{background:#0F172A;color:#FFFFFF;}.b2{background:#DC2626;color:#FFFFFF;}.b3{background:#1D4ED8;color:#FFFFFF;}.b4{background:#FACC15;color:#0F172A;}.bio{font-size:15.5px;color:#0F172A;line-height:1.65;margin:14px 0 12px 0;font-weight:500;}.bio p{margin-bottom:10px;}.stack-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin-top:6px;}.sg-ttl{font-size:11.5px;font-weight:800;color:#0F2C59;margin-bottom:5px;}.pills{display:flex;flex-wrap:wrap;gap:6px;}.tp{display:inline-flex;align-items:center;gap:5px;background:#F8FAFC;border:1.5px solid #CBD5E1;color:#0F172A;font-size:11.5px;font-weight:700;padding:4px 9px;border-radius:6px;}.tp img{width:15px;height:15px;object-fit:contain;}.bottom{display:grid;grid-template-columns:1.15fr 1fr;gap:18px;border-top:2px solid #E5E7EB;padding-top:14px;align-items:center;}.contact{font-size:13px;color:#1E293B;line-height:1.7;}.social-slot{height:84px;width:100%;}</style>"
+			RETURN css & "<div class='wrap'><div class='card'><div>" &
+			    "<div class='top'><img class='av' src='https://avatars.githubusercontent.com/u/38921558?v=4' alt='Ing. Juancito Peña Vizcaíno'/><div><div class='name'>Ing. Juancito Peña Vizcaíno</div><div class='badges'><span class='b b1'>Data Analyst</span><span class='b b2'>Full Stack Dev</span><span class='b b3'>AI &amp; API Expert</span><span class='b b4'>Líder I+D+i</span></div></div></div>" &
+			    "<div class='bio'><p><strong>Ingeniero en Sistemas y Computación</strong> con Postgrado en <strong>Ingeniería de Software</strong> y Maestría en <strong>Sistemas Mención Gerencial</strong> (<em>Universidad Dominicana O&amp;M</em>). Con más de <strong>15 años de trayectoria</strong>, transformo problemas de alta complejidad en soluciones escalables de Business Intelligence, Arquitectura de Datos e <strong>I+D+i en IA Generativa (RAG / LLMs / Agentes Autónomos)</strong>.</p><p>🔬 <strong>Mi motor es el aprendizaje a través de los retos:</strong> me apasionan los casos de uso reales, las pruebas técnicas rigurosas y el diseño de soluciones directas de ingeniería. 🎓 Como <strong>docente universitario</strong> y creador del canal educativo <strong>@JuancitoDevV</strong>, comparto conocimiento práctico para acercar la tecnología a problemas reales. 🚀</p></div>" &
+			    "<div class='stack-grid'>" &
+			        "<div><div class='sg-ttl'>🖥️ Frontend &amp; Web:</div><div class='pills'><span class='tp'><img src='https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg'/>HTML5</span><span class='tp'><img src='https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg'/>CSS3</span><span class='tp'><img src='https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg'/>JavaScript</span><span class='tp'><img src='https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg'/>React</span><span class='tp'><img src='https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg'/>Next.js</span></div></div>" &
+			        "<div><div class='sg-ttl'>⚙️ Backend &amp; Multiplataforma:</div><div class='pills'><span class='tp'><img src='https://cdn.jsdelivr.net/gh/devicons/devicon/icons/csharp/csharp-original.svg'/>C#</span><span class='tp'><img src='https://cdn.jsdelivr.net/gh/devicons/devicon/icons/dot-net/dot-net-original.svg'/>.NET / MAUI</span><span class='tp'><img src='https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg'/>Python</span><span class='tp'><img src='https://cdn.jsdelivr.net/gh/devicons/devicon/icons/php/php-original.svg'/>PHP</span></div></div>" &
+			        "<div><div class='sg-ttl'>📊 Data Analytics &amp; Bases de Datos:</div><div class='pills'><span class='tp'><img src='https://cdn.jsdelivr.net/gh/devicons/devicon/icons/microsoftsqlserver/microsoftsqlserver-plain.svg'/>SQL Server</span><span class='tp'><img src='https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg'/>PostgreSQL</span><span class='tp'><img src='https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg'/>MySQL</span><span class='tp'>📊 Power BI / DAX</span></div></div>" &
+			        "<div><div class='sg-ttl'>🤖 IA + APIs &amp; Despliegue (I+D+i):</div><div class='pills'><span class='tp'>🔌 APIs REST</span><span class='tp'>🧠 IA + LLMs (RAG)</span><span class='tp'>🤖 Agentes IA</span><span class='tp'><img src='https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg'/>Git</span><span class='tp'><img src='https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg'/>GitHub</span></div></div>" &
+			    "</div>" &
+			"</div><div class='bottom'><div class='contact'><strong>🏛️ Proyecto:</strong> Reporte Ejecutivo Bancario 2025–2026<br/><strong>📧 Correo:</strong> juancito.pena@gmail.com &nbsp;•&nbsp; <strong>🎓 YouTube:</strong> @JuancitoDevV<br/><strong>© 2026 Ing. Juancito Peña Vizcaíno</strong> — Todos los derechos reservados.</div><div class='social-slot'></div></div></div></div>"
+		displayFolder: 06. Tooltips Narrativos y Autor
+		lineageTag: 2bb36879-135e-4878-a260-092b9fb13d70
+
+	column _Dummy
+		dataType: int64
+		isHidden
+		lineageTag: 5f19f7c6-cc73-4bfa-9fc7-4778712ff204
+		summarizeBy: none
+		sourceColumn: _Dummy
+
+	partition _Medidas_DAX = m
+		mode: import
+		source =
+				let
+				    Origen = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45WMlSKjQUA", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [_Dummy = _t]),
+				    Tipos = Table.TransformColumnTypes(Origen,{{"_Dummy", Int64.Type}})
+				in
+				    Tipos
+

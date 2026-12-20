@@ -1,0 +1,53 @@
+table Dim_Productos
+	lineageTag: cfd6d579-52d1-4abe-ac3f-651fc91957b5
+
+	column ID_Producto
+		dataType: int64
+		formatString: 0
+		lineageTag: 1ed6c57a-7b68-477d-959d-ef55aeca4d40
+		summarizeBy: none
+		sourceColumn: ID_Producto
+
+	column Producto
+		dataType: string
+		lineageTag: 99e3fb76-a9da-4ea2-9dc4-e716ca5671af
+		summarizeBy: none
+		sourceColumn: Producto
+
+	column Descripcion
+		dataType: string
+		lineageTag: cc6d41ba-c53f-4664-a722-aeebbe889ffd
+		summarizeBy: none
+		sourceColumn: Descripcion
+
+	column Categoria
+		dataType: string
+		lineageTag: d8de21d0-aa8a-4afe-8031-fc6bc2f71603
+		summarizeBy: none
+		sourceColumn: Categoria
+
+	column Tasa_Interes_Anual
+		dataType: double
+		formatString: 0.0%
+		lineageTag: a371aa5d-d998-4b8a-ad83-4d812e1dcc68
+		summarizeBy: none
+		sourceColumn: Tasa_Interes_Anual
+
+	column Plazo_Meses_Prom
+		dataType: int64
+		formatString: 0
+		lineageTag: ef633c9a-6144-47d6-9e36-819bb08ab322
+		summarizeBy: none
+		sourceColumn: Plazo_Meses_Prom
+
+	partition Dim_Productos = m
+		mode: import
+		source =
+				let
+				    Origen = OrigenExcel,
+				    Hoja = Origen{[Item="Dim_Productos",Kind="Sheet"]}[Data],
+				    Encabezados = Table.PromoteHeaders(Hoja, [PromoteAllScalars=true]),
+				    Tipos = Table.TransformColumnTypes(Encabezados, {{"ID_Producto", Int64.Type}, {"Producto", type text}, {"Descripcion", type text}, {"Categoria", type text}, {"Tasa_Interes_Anual", type number}, {"Plazo_Meses_Prom", Int64.Type}})
+				in
+				    Tipos
+

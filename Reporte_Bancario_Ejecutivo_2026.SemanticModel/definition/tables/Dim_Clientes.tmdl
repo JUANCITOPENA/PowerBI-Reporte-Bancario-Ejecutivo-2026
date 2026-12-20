@@ -1,0 +1,62 @@
+table Dim_Clientes
+	lineageTag: 3b10a89c-7443-4792-88b0-c94710aa3570
+
+	column ID_Cliente
+		dataType: int64
+		formatString: 0
+		lineageTag: ccc1d2f7-5d1a-4ea4-aff9-dca701a4f45e
+		summarizeBy: none
+		sourceColumn: ID_Cliente
+
+	column Nombre_Cliente
+		dataType: string
+		lineageTag: 1502aae7-f188-4fbb-bc58-37cecb919f7a
+		summarizeBy: none
+		sourceColumn: Nombre_Cliente
+
+	column Segmento
+		dataType: string
+		lineageTag: a943f05a-8300-4e14-b95b-f995f91260f3
+		summarizeBy: none
+		sourceColumn: Segmento
+
+	column Score_Crediticio
+		dataType: int64
+		formatString: 0
+		lineageTag: 1d919eb8-acdb-4578-a8e1-0a968071c38c
+		summarizeBy: none
+		sourceColumn: Score_Crediticio
+
+	column Ingreso_Mensual_USD
+		dataType: decimal
+		formatString: \$#,0;(\$#,0);\$#,0
+		lineageTag: 09f73366-bdd0-4130-8b76-c2f8381b321c
+		summarizeBy: none
+		sourceColumn: Ingreso_Mensual_USD
+
+	column Antiguedad_Anios
+		dataType: int64
+		formatString: 0
+		lineageTag: 37cb377d-acf0-40b6-8c55-9de6f3b62e49
+		summarizeBy: none
+		sourceColumn: Antiguedad_Anios
+
+	column ID_Sucursal_Principal
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 82d9edbb-8bc4-4023-8a88-4d5b86ee2656
+		summarizeBy: none
+		sourceColumn: ID_Sucursal_Principal
+
+	partition Dim_Clientes = m
+		mode: import
+		source =
+				let
+				    Origen = OrigenExcel,
+				    Hoja = Origen{[Item="Dim_Clientes",Kind="Sheet"]}[Data],
+				    Encabezados = Table.PromoteHeaders(Hoja, [PromoteAllScalars=true]),
+				    Tipos = Table.TransformColumnTypes(Encabezados, {{"ID_Cliente", Int64.Type}, {"Nombre_Cliente", type text}, {"Segmento", type text}, {"Score_Crediticio", Int64.Type}, {"Ingreso_Mensual_USD", Currency.Type}, {"Antiguedad_Anios", Int64.Type}, {"ID_Sucursal_Principal", Int64.Type}})
+				in
+				    Tipos
+

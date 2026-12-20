@@ -1,0 +1,53 @@
+table Dim_Sucursales
+	lineageTag: 32723096-7368-4992-9be4-b80a214ba48c
+
+	column ID_Sucursal
+		dataType: int64
+		formatString: 0
+		lineageTag: 16cbd8e1-a74a-460b-99ac-e04505cb0cc9
+		summarizeBy: none
+		sourceColumn: ID_Sucursal
+
+	column Sucursal
+		dataType: string
+		lineageTag: 92a025bd-b036-40e0-a8f2-dbfe98b6108e
+		summarizeBy: none
+		sourceColumn: Sucursal
+
+	column Region
+		dataType: string
+		lineageTag: dff72a87-7d4c-4965-be03-eaf1645dead0
+		summarizeBy: none
+		sourceColumn: Region
+
+	column Gerente
+		dataType: string
+		lineageTag: e881e6ba-20e2-403e-9c73-1092faeecf63
+		summarizeBy: none
+		sourceColumn: Gerente
+
+	column Meta_Cartera_2026
+		dataType: decimal
+		formatString: \$#,0.0;(\$#,0.0);\$#,0.0
+		lineageTag: f7848c21-3cd3-4d2d-94dc-3f202ae451e6
+		summarizeBy: none
+		sourceColumn: Meta_Cartera_2026
+
+	column Meta_NPS
+		dataType: int64
+		formatString: 0
+		lineageTag: 9ec75f8c-af4c-4733-8c8e-98f87a0b80e5
+		summarizeBy: none
+		sourceColumn: Meta_NPS
+
+	partition Dim_Sucursales = m
+		mode: import
+		source =
+				let
+				    Origen = OrigenExcel,
+				    Hoja = Origen{[Item="Dim_Sucursales",Kind="Sheet"]}[Data],
+				    Encabezados = Table.PromoteHeaders(Hoja, [PromoteAllScalars=true]),
+				    Tipos = Table.TransformColumnTypes(Encabezados, {{"ID_Sucursal", Int64.Type}, {"Sucursal", type text}, {"Region", type text}, {"Gerente", type text}, {"Meta_Cartera_2026", Currency.Type}, {"Meta_NPS", Int64.Type}})
+				in
+				    Tipos
+

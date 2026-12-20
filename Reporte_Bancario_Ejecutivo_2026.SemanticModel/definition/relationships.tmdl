@@ -1,0 +1,40 @@
+relationship acb4b911-fada-4681-b84f-76f1a4a5dcb7
+	fromColumn: Fact_Cartera_Creditos.ID_Fecha
+	toColumn: Dim_Tiempo.ID_Fecha
+
+relationship ad603a6b-ebca-4210-95cd-dcf4fff7b912
+	fromColumn: Fact_Encuestas_NPS.ID_Fecha
+	toColumn: Dim_Tiempo.ID_Fecha
+
+relationship c9ca2112-c17b-417b-bd51-572e9454ff1d
+	fromColumn: Fact_Cartera_Creditos.ID_Sucursal
+	toColumn: Dim_Sucursales.ID_Sucursal
+
+relationship a09cc61a-d10d-4bd9-a12d-13b25b0c3919
+	fromColumn: Fact_Encuestas_NPS.ID_Sucursal
+	toColumn: Dim_Sucursales.ID_Sucursal
+
+relationship beb9b489-7e78-45c6-a434-c033e31c4527
+	fromColumn: Fact_Cartera_Creditos.ID_Producto
+	toColumn: Dim_Productos.ID_Producto
+
+relationship ba120615-b7f9-4e8d-8c58-d6b48cae57d6
+	fromColumn: Fact_Encuestas_NPS.ID_Producto
+	toColumn: Dim_Productos.ID_Producto
+
+relationship b40891a5-54ad-4436-a747-eab05869713b
+	fromColumn: Fact_Cartera_Creditos.ID_Cliente
+	toColumn: Dim_Clientes.ID_Cliente
+
+relationship 83e4b8ae-103d-4252-9a7d-4753e8247c46
+	fromColumn: Fact_Encuestas_NPS.ID_Cliente
+	toColumn: Dim_Clientes.ID_Cliente
+
+relationship cca78551-9395-4a2d-be8f-6961cec47957
+	fromColumn: Fact_Cartera_Creditos.ID_Riesgo
+	toColumn: Dim_Riesgo_Mora.ID_Riesgo
+
+relationship af01efb2-8e94-4252-a3fd-3b00e9c434e3
+	fromColumn: Fact_Encuestas_NPS.ID_Canal
+	toColumn: Dim_Canales.ID_Canal
+

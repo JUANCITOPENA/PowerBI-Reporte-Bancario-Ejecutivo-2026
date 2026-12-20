@@ -1,0 +1,179 @@
+cultureInfo es-DO
+
+	linguisticMetadata =
+			{
+			  "Version": "2.0.0",
+			  "Language": "en-US",
+			  "Entities": {
+			    "table_medidas_dax.promotores": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Medidas_DAX",
+			          "ConceptualProperty": "% Promotores"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Promotores": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_medidas_dax.pasivos": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Medidas_DAX",
+			          "ConceptualProperty": "% Pasivos"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Pasivos": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_medidas_dax.detractores": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Medidas_DAX",
+			          "ConceptualProperty": "% Detractores"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Detractores": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_medidas_dax.total_desembolsos": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Medidas_DAX",
+			          "ConceptualProperty": "Total Desembolsos"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Desembolsos": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_medidas_dax.total_recuperación": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Medidas_DAX",
+			          "ConceptualProperty": "Total Recuperación"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Recuperación": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_medidas_dax.tendencia_recuperación": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Medidas_DAX",
+			          "ConceptualProperty": "Tendencia Recuperación"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Tendencia Recup.": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_medidas_dax.total_encuestas": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Medidas_DAX",
+			          "ConceptualProperty": "Total Encuestas"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Encuestas": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_medidas_dax.score_nps": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Medidas_DAX",
+			          "ConceptualProperty": "Score NPS"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Score NPS (pts)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    }
+			  }
+			}
+		contentType: json
+

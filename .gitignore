@@ -1,0 +1,12 @@
+# Excluir imágenes iniciales de muestra y prompt maestro
+image_*.jpg
+Prompt_Maestro_Proyecto_PowerBI_Bancario.txt
+
+# Excluir backups locales y cachés temporales de Power BI Desktop
+.backup/
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+**/.pbi/editorSettings.json
+*.tmp
+~$*.xlsx
+~$*.docx

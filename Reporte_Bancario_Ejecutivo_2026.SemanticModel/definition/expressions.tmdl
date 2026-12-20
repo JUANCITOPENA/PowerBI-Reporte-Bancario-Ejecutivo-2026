@@ -1,0 +1,12 @@
+expression RutaCarpeta = "C:\Users\User\Desktop\CARPETA DE TRABAJO DE ANTIGRAVITY CLI-JPV\PROYECTO_POWERBI_BANCARIO_2026\" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 92cc7dcd-2735-4a09-ad75-1088867e769d
+
+	annotation PBI_ResultType = Text
+
+expression OrigenExcel =
+		let
+		    Origen = Excel.Workbook(File.Contents(RutaCarpeta & "Modelo_Estrella_Bancario_2025_2026.xlsx"), null, true)
+		in
+		    Origen
+	lineageTag: f6a6cf4f-d35c-4b51-adc2-090311eeffa3
+

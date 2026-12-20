@@ -1,0 +1,61 @@
+table Dim_Riesgo_Mora
+	lineageTag: f97ce39d-509e-4482-9172-caf398a33ea9
+
+	column ID_Riesgo
+		dataType: int64
+		formatString: 0
+		lineageTag: 06b9842f-e9fa-4b64-bea3-69f5adfdeb64
+		summarizeBy: none
+		sourceColumn: ID_Riesgo
+
+	column Tramo_Mora
+		dataType: string
+		lineageTag: 70e19c62-db69-4439-a7c6-d1e93ae77b24
+		summarizeBy: none
+		sourceColumn: Tramo_Mora
+		sortByColumn: ID_Riesgo
+
+	column Rango_Dias
+		dataType: string
+		lineageTag: 4efdc921-f006-4edb-a890-409fc0993657
+		summarizeBy: none
+		sourceColumn: Rango_Dias
+
+	column Calificacion_Riesgo
+		dataType: string
+		lineageTag: c4a8b155-609b-4d70-83a3-ca736e2a8782
+		summarizeBy: none
+		sourceColumn: Calificacion_Riesgo
+
+	column Nivel_Riesgo
+		dataType: string
+		lineageTag: 5487b759-59d6-45f8-abf7-28438e60360d
+		summarizeBy: none
+		sourceColumn: Nivel_Riesgo
+		sortByColumn: ID_Riesgo
+
+	column Etapa_Cobranza
+		dataType: string
+		lineageTag: 341b2ab1-58ac-4e57-927c-a5d44de7143b
+		summarizeBy: none
+		sourceColumn: Etapa_Cobranza
+		sortByColumn: ID_Riesgo
+
+	column Tasa_Provision_NIIF9
+		dataType: double
+		formatString: 0.0%
+		lineageTag: a87435d3-bd66-4de2-84d6-e30b14a34d9e
+		summarizeBy: none
+		sourceColumn: Tasa_Provision_NIIF9
+
+	partition Dim_Riesgo_Mora = m
+		mode: import
+		source =
+				let
+				    Origen = OrigenExcel,
+				    Hoja = Origen{[Item="Dim_Riesgo_Mora",Kind="Sheet"]}[Data],
+				    Encabezados = Table.PromoteHeaders(Hoja, [PromoteAllScalars=true]),
+				    Tipos = Table.TransformColumnTypes(Encabezados, {{"ID_Riesgo", Int64.Type}, {"Tramo_Mora", type text}, {"Rango_Dias", type text}, {"Calificacion_Riesgo", type text}, {"Nivel_Riesgo", type text}, {"Etapa_Cobranza", type text}, {"Tasa_Provision_NIIF9", type number}})
+				in
+				    Tipos
+

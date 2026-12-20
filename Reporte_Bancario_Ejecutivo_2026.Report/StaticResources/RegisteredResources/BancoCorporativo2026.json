@@ -1,0 +1,41 @@
+{
+  "name": "Banco Corporativo 2026",
+  "dataColors": [
+    "#0F2C59",
+    "#1D4ED8",
+    "#0D9488",
+    "#D97706",
+    "#EA580C",
+    "#DC2626",
+    "#64748B",
+    "#93C5FD"
+  ],
+  "background": "#F3F4F6",
+  "foreground": "#0F2C59",
+  "tableAccent": "#1D4ED8",
+  "good": "#0D9488",
+  "neutral": "#D97706",
+  "bad": "#DC2626",
+  "textClasses": {
+    "title": {
+      "fontFace": "Segoe UI Bold",
+      "fontSize": 11,
+      "color": "#0F2C59"
+    },
+    "callout": {
+      "fontFace": "Segoe UI Bold",
+      "fontSize": 22,
+      "color": "#0F2C59"
+    },
+    "header": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 10,
+      "color": "#374151"
+    },
+    "label": {
+      "fontFace": "Segoe UI",
+      "fontSize": 9,
+      "color": "#4B5563"
+    }
+  }
+}

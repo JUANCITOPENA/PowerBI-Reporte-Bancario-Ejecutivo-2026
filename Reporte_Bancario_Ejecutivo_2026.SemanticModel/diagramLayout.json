@@ -1,0 +1,139 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 1577.286440792187,
+            "y": 0
+          },
+          "nodeIndex": "_Medidas_DAX",
+          "nodeLineageTag": "af98aac1-8093-43ba-b8b5-d2ae196e165c",
+          "size": {
+            "height": 1000,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 132,
+            "y": 183.02243367269887
+          },
+          "nodeIndex": "Dim_Canales",
+          "nodeLineageTag": "6cb9868a-9901-4f2c-9795-fa8d6671b18e",
+          "size": {
+            "height": 192,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 111.59523286662602,
+            "y": 554.76698199659279
+          },
+          "nodeIndex": "Dim_Clientes",
+          "nodeLineageTag": "3b10a89c-7443-4792-88b0-c94710aa3570",
+          "size": {
+            "height": 306,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 805.95364581504384,
+            "y": 0
+          },
+          "nodeIndex": "Dim_Productos",
+          "nodeLineageTag": "cfd6d579-52d1-4abe-ac3f-651fc91957b5",
+          "size": {
+            "height": 271,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1261.286440792187,
+            "y": 9
+          },
+          "nodeIndex": "Dim_Riesgo_Mora",
+          "nodeLineageTag": "f97ce39d-509e-4482-9172-caf398a33ea9",
+          "size": {
+            "height": 309,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 516.91300588601644,
+            "y": 0
+          },
+          "nodeIndex": "Dim_Sucursales",
+          "nodeLineageTag": "32723096-7368-4992-9be4-b80a214ba48c",
+          "size": {
+            "height": 257,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 733.23528174651267,
+            "y": 737.05302263186536
+          },
+          "nodeIndex": "Dim_Tiempo",
+          "nodeLineageTag": "40498ff9-6b8d-42ef-ac7f-6b08685748a9",
+          "size": {
+            "height": 337,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1006.0107872262411,
+            "y": 307.95896139105457
+          },
+          "nodeIndex": "Fact_Cartera_Creditos",
+          "nodeLineageTag": "c8a3a84a-eda9-4fff-97f2-79db03bdf870",
+          "size": {
+            "height": 441,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 558.26680271758062,
+            "y": 306.95274990688461
+          },
+          "nodeIndex": "Fact_Encuestas_NPS",
+          "nodeLineageTag": "37ee56c1-51f5-4428-90ed-f51716fec609",
+          "size": {
+            "height": 389,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "Todas las tablas",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "Todas las tablas",
+  "defaultDiagram": "Todas las tablas"
+}

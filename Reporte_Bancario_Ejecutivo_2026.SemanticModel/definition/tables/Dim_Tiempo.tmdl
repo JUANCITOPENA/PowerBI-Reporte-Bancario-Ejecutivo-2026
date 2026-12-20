@@ -1,0 +1,85 @@
+table Dim_Tiempo
+	lineageTag: 40498ff9-6b8d-42ef-ac7f-6b08685748a9
+	dataCategory: Time
+
+	column ID_Fecha
+		dataType: int64
+		formatString: 0
+		lineageTag: 7a2976cf-fad9-40dc-9745-deabaf45b020
+		summarizeBy: none
+		sourceColumn: ID_Fecha
+
+	column Fecha
+		dataType: dateTime
+		isKey
+		formatString: Short Date
+		lineageTag: 1dcca4ff-bc53-41d1-b553-49e196fb68dc
+		summarizeBy: none
+		sourceColumn: Fecha
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Anio
+		dataType: int64
+		formatString: 0
+		lineageTag: 113edca4-8f19-41a0-b011-d50de953ce2b
+		summarizeBy: none
+		sourceColumn: Anio
+
+	column Trimestre
+		dataType: string
+		lineageTag: e94c8d45-b12d-4a9c-9ae5-ac435b5bb183
+		summarizeBy: none
+		sourceColumn: Trimestre
+
+	column Num_Mes
+		dataType: int64
+		formatString: 0
+		lineageTag: 2c18bad1-75d1-468a-8ffc-1ac99daeabe1
+		summarizeBy: none
+		sourceColumn: Num_Mes
+
+	column Mes_Corto
+		dataType: string
+		lineageTag: b9cca443-0e79-4fec-9ae7-2f44d9a03015
+		summarizeBy: none
+		sourceColumn: Mes_Corto
+		sortByColumn: Num_Mes
+
+	column Mes_Nombre
+		dataType: string
+		lineageTag: 6bcfc3c8-264b-43ce-88dd-b2a07c35164f
+		summarizeBy: none
+		sourceColumn: Mes_Nombre
+		sortByColumn: Num_Mes
+
+	column Anio_Mes
+		dataType: string
+		lineageTag: a9c5d73e-a86b-4a2a-bbfc-4a11b17da481
+		summarizeBy: none
+		sourceColumn: Anio_Mes
+
+	column Dia
+		dataType: int64
+		formatString: 0
+		lineageTag: 3c253653-d9e3-44c1-be4c-6b2276c0be66
+		summarizeBy: none
+		sourceColumn: Dia
+
+	column Dia_Semana
+		dataType: string
+		lineageTag: 3ede6572-cded-44f0-9b71-910edb20a1be
+		summarizeBy: none
+		sourceColumn: Dia_Semana
+
+	partition Dim_Tiempo = m
+		mode: import
+		source =
+				let
+				    Origen = OrigenExcel,
+				    Hoja = Origen{[Item="Dim_Tiempo",Kind="Sheet"]}[Data],
+				    Encabezados = Table.PromoteHeaders(Hoja, [PromoteAllScalars=true]),
+				    Tipos = Table.TransformColumnTypes(Encabezados, {{"ID_Fecha", Int64.Type}, {"Fecha", type date}, {"Anio", Int64.Type}, {"Trimestre", type text}, {"Num_Mes", Int64.Type}, {"Mes_Corto", type text}, {"Mes_Nombre", type text}, {"Anio_Mes", type text}, {"Dia", Int64.Type}, {"Dia_Semana", type text}})
+				in
+				    Tipos
+

@@ -1,0 +1,115 @@
+table Fact_Cartera_Creditos
+	lineageTag: c8a3a84a-eda9-4fff-97f2-79db03bdf870
+
+	column ID_Credito
+		dataType: string
+		lineageTag: 8aaef0fb-51ad-45e2-bcab-645e8f87308c
+		summarizeBy: none
+		sourceColumn: ID_Credito
+
+	column ID_Fecha
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: c9055058-1749-47f8-93e0-e30d102dcf71
+		summarizeBy: none
+		sourceColumn: ID_Fecha
+
+	column ID_Cliente
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: ffcb4a8e-5085-4768-915b-3fa4cce59d65
+		summarizeBy: none
+		sourceColumn: ID_Cliente
+
+	column ID_Sucursal
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 14fb20dc-f659-4b17-bb2b-05e9d3873154
+		summarizeBy: none
+		sourceColumn: ID_Sucursal
+
+	column ID_Producto
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 80bf2e57-5e7b-4592-82c0-b016594d0eec
+		summarizeBy: none
+		sourceColumn: ID_Producto
+
+	column ID_Riesgo
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 1d91d559-3348-4349-8ee3-5ed5257469be
+		summarizeBy: none
+		sourceColumn: ID_Riesgo
+
+	column Segmento
+		dataType: string
+		lineageTag: 34a1f528-3782-46db-8561-02f7c7cfa0e2
+		summarizeBy: none
+		sourceColumn: Segmento
+
+	column Monto_Desembolsado
+		dataType: decimal
+		formatString: \$#,0.0;(\$#,0.0);\$#,0.0
+		lineageTag: 07b8858e-bb79-4bdc-8286-c5cd776467cd
+		summarizeBy: sum
+		sourceColumn: Monto_Desembolsado
+
+	column Monto_Recuperado
+		dataType: decimal
+		formatString: \$#,0.0;(\$#,0.0);\$#,0.0
+		lineageTag: da9c61a3-5bd3-440b-b9fe-2c2328677ae4
+		summarizeBy: sum
+		sourceColumn: Monto_Recuperado
+
+	column Saldo_Cartera_Activa
+		dataType: decimal
+		formatString: \$#,0.0;(\$#,0.0);\$#,0.0
+		lineageTag: 5e92182c-1c17-471c-a72a-17af917cdfc3
+		summarizeBy: sum
+		sourceColumn: Saldo_Cartera_Activa
+
+	column Deuda_Vencida
+		dataType: decimal
+		formatString: \$#,0.0;(\$#,0.0);\$#,0.0
+		lineageTag: 336a3170-d8fa-4687-a7c8-eecb80c0cd8d
+		summarizeBy: sum
+		sourceColumn: Deuda_Vencida
+
+	column Dias_Mora
+		dataType: int64
+		formatString: 0
+		lineageTag: e9ed2687-281b-4ca7-8f3e-66655d39c48a
+		summarizeBy: average
+		sourceColumn: Dias_Mora
+
+	column Provision_NIIF9
+		dataType: decimal
+		formatString: \$#,0.0;(\$#,0.0);\$#,0.0
+		lineageTag: b90dad86-2a13-4c69-8c1f-89289b29925e
+		summarizeBy: sum
+		sourceColumn: Provision_NIIF9
+
+	column Monto_Castigado
+		dataType: decimal
+		formatString: \$#,0.0;(\$#,0.0);\$#,0.0
+		lineageTag: 828efd7e-d697-4a48-8d49-214eab8c0804
+		summarizeBy: sum
+		sourceColumn: Monto_Castigado
+
+	partition Fact_Cartera_Creditos = m
+		mode: import
+		source =
+				let
+				    Origen = OrigenExcel,
+				    Hoja = Origen{[Item="Fact_Cartera_Creditos",Kind="Sheet"]}[Data],
+				    Encabezados = Table.PromoteHeaders(Hoja, [PromoteAllScalars=true]),
+				    Tipos = Table.TransformColumnTypes(Encabezados, {{"ID_Credito", type text}, {"ID_Fecha", Int64.Type}, {"ID_Cliente", Int64.Type}, {"ID_Sucursal", Int64.Type}, {"ID_Producto", Int64.Type}, {"ID_Riesgo", Int64.Type}, {"Segmento", type text}, {"Monto_Desembolsado", Currency.Type}, {"Monto_Recuperado", Currency.Type}, {"Saldo_Cartera_Activa", Currency.Type}, {"Deuda_Vencida", Currency.Type}, {"Dias_Mora", Int64.Type}, {"Provision_NIIF9", Currency.Type}, {"Monto_Castigado", Currency.Type}})
+				in
+				    Tipos
+

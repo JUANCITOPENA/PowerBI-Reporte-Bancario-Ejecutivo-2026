@@ -1,0 +1,40 @@
+table Dim_Canales
+	lineageTag: 6cb9868a-9901-4f2c-9795-fa8d6671b18e
+
+	column ID_Canal
+		dataType: int64
+		formatString: 0
+		lineageTag: c967fbd3-b376-422a-b3bd-10de1d2636a2
+		summarizeBy: none
+		sourceColumn: ID_Canal
+
+	column Canal
+		dataType: string
+		lineageTag: 7012052a-8502-46e9-bc26-f92a5710ead4
+		summarizeBy: none
+		sourceColumn: Canal
+
+	column Tipo_Canal
+		dataType: string
+		lineageTag: d7fb5426-6da3-4dda-924e-6d618a9d5e6e
+		summarizeBy: none
+		sourceColumn: Tipo_Canal
+
+	column Meta_NPS
+		dataType: int64
+		formatString: 0
+		lineageTag: 1d58f6de-550c-4b74-932e-5a8673db4a57
+		summarizeBy: none
+		sourceColumn: Meta_NPS
+
+	partition Dim_Canales = m
+		mode: import
+		source =
+				let
+				    Origen = OrigenExcel,
+				    Hoja = Origen{[Item="Dim_Canales",Kind="Sheet"]}[Data],
+				    Encabezados = Table.PromoteHeaders(Hoja, [PromoteAllScalars=true]),
+				    Tipos = Table.TransformColumnTypes(Encabezados, {{"ID_Canal", Int64.Type}, {"Canal", type text}, {"Tipo_Canal", type text}, {"Meta_NPS", Int64.Type}})
+				in
+				    Tipos
+

@@ -1,0 +1,15 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/pagesMetadata/1.1.0/schema.json",
+  "pageOrder": [
+    "page_resumen_ejecutivo",
+    "page_riesgo_crediticio",
+    "page_experiencia_nps",
+    "page_autor",
+    "TT_1_Desembolsos_P1",
+    "TT_2_Productos_P1",
+    "TT_3_Antiguedad_P1",
+    "TT_4_Mora_Productos_P2",
+    "TT_5_Canales_NPS_P3"
+  ],
+  "activePageName": "page_resumen_ejecutivo"
+}

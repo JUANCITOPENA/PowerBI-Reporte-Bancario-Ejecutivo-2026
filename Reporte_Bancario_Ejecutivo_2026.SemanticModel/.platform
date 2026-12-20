@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Reporte_Bancario_Ejecutivo_2026"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "cf82eb61-bfaa-44ca-8f7a-e3e906a17869"
+  }
+}

@@ -1,0 +1,26 @@
+model Model
+	culture: es-DO
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: es-DO
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["RutaCarpeta","OrigenExcel","Dim_Tiempo","Dim_Sucursales","Dim_Productos","Dim_Clientes","Dim_Riesgo_Mora","Dim_Canales","Fact_Cartera_Creditos","Fact_Encuestas_NPS","_Medidas_DAX"]
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table Dim_Tiempo
+ref table Dim_Sucursales
+ref table Dim_Productos
+ref table Dim_Clientes
+ref table Dim_Riesgo_Mora
+ref table Dim_Canales
+ref table Fact_Cartera_Creditos
+ref table Fact_Encuestas_NPS
+ref table _Medidas_DAX
+
+ref cultureInfo es-DO
+
