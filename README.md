@@ -60,42 +60,28 @@ El origen de datos ([Modelo_Estrella_Bancario_2025_2026.xlsx](Modelo_Estrella_Ba
 
 ## ⭐ 3. Arquitectura del Modelo de Datos (Esquema Constelación 1:*)
 
-```mermaid
-erDiagram
-    Dim_Tiempo ||--o{ Fact_Cartera_Creditos : "ID_Fecha (1:*)"
-    Dim_Tiempo ||--o{ Fact_Encuestas_NPS : "ID_Fecha (1:*)"
-    Dim_Sucursales ||--o{ Fact_Cartera_Creditos : "ID_Sucursal (1:*)"
-    Dim_Sucursales ||--o{ Fact_Encuestas_NPS : "ID_Sucursal (1:*)"
-    Dim_Productos ||--o{ Fact_Cartera_Creditos : "ID_Producto (1:*)"
-    Dim_Productos ||--o{ Fact_Encuestas_NPS : "ID_Producto (1:*)"
-    Dim_Clientes ||--o{ Fact_Cartera_Creditos : "ID_Cliente (1:*)"
-    Dim_Clientes ||--o{ Fact_Encuestas_NPS : "ID_Cliente (1:*)"
-    Dim_Riesgo_Mora ||--o{ Fact_Cartera_Creditos : "ID_Riesgo (1:*)"
-    Dim_Canales ||--o{ Fact_Encuestas_NPS : "ID_Canal (1:*)"
-```
+![Diagrama del Modelo Estrella — Power BI Desktop](DIAGRAMA.png)
+
+> **10 relaciones 1:\* unidireccionales** desde las 6 dimensiones (`Dim_Tiempo`, `Dim_Sucursales`, `Dim_Productos`, `Dim_Clientes`, `Dim_Riesgo_Mora`, `Dim_Canales`) hacia las 2 tablas de hechos (`Fact_Cartera_Creditos` y `Fact_Encuestas_NPS`).
 
 ---
 
 ## 🖼️ 4. Recorrido Visual del Dashboard (4 Páginas + Menú Lateral Vertical)
 
 ### Página 1 — 📊 Resumen Ejecutivo
-![Resumen Ejecutivo](assets/screenshots/01_resumen_ejecutivo.png)
 - **Banner KPI 1×5 (`HTML_KPI_Banner_P1`):** Cartera Total, Créditos Activos, Índice de Morosidad, Deuda Vencida y Score NPS con variaciones YoY/MoM y color semafórico.
 - **Gráficos Nativos:** Combo *Desembolsos vs. Recuperación Mensual*, **Donut Chart nativo con `Valor central` (`$485.2M Total`)**, Barras *Antigüedad de Deuda Vencida* (`ID_Riesgo > 1`), *Gauge NPS* y *Desglose NPS %*.
 - **Tabla Pixel-Perfect (`HTML_Tabla_Sucursales_P1`):** Barras de progreso proporcionales y píldoras de estado (`Óptimo` / `Estable` / `Alerta`).
 
 ### Página 2 — 🛡️ Riesgo Crediticio y Morosidad NIIF 9
-![Riesgo Crediticio](assets/screenshots/02_riesgo_crediticio.png)
 - **Banner KPI 1×5 (`HTML_KPI_Banner_P2`):** Deuda Vencida, Morosidad, Provisiones NIIF 9, Cobertura de Riesgo y Cartera Castigada.
 - **Gráficos Nativos + HTML:** Combo apilado mensual por tramo, *Morosidad por Tipo de Crédito*, **Matriz Mapa de Calor (`HTML_Matriz_Riesgo_P2`)**, **Tabla Mora Crítica +90 días (`HTML_Tabla_Mora_Critica_P2`)** y *Embudo de Cobranza*.
 
 ### Página 3 — 💚 Experiencia del Cliente (NPS)
-![Experiencia NPS](assets/screenshots/03_experiencia_nps.png)
 - **Banner KPI 1×5 (`HTML_KPI_Banner_P3`):** Score NPS Global, % Promotores, % Pasivos, % Detractores y Encuestas Respondidas.
 - **Gráficos Nativos + HTML:** Combo *Evolución NPS y Volumen*, Barras 100% apiladas por Canal, *Motivos de Detracción*, **Tabla Ranking Sucursales (`HTML_Tabla_Ranking_NPS_P3`)**, *Gauge NPS* y *NPS por Producto*.
 
 ### Página 4 — 👨‍💻 Autor & Canales Oficiales
-![Página Autor](assets/screenshots/04_pagina_autor.png)
 - Tarjeta oficial de **Ing. Juancito Peña Vizcaíno** (`HTML_Pagina_Autor_JPV`) con iconos reales Devicon del stack tecnológico y 5 botones nativos de redes sociales con navegación `WebUrl`.
 
 ---
@@ -104,13 +90,13 @@ erDiagram
 
 Cada gráfico clave cuenta con una **página Tooltip dedicada (`360×220`, fondo blanco `#FFFFFF`, oculta en navegación)** que aporta métricas complementarias que no se muestran en el visual principal:
 
-| TT1 — Desembolsos vs. Recup (P1) | TT2 — Cartera Producto (P1) | TT3 — Antigüedad Mora (P1) |
-| :---: | :---: | :---: |
-| ![TT1](assets/screenshots/tt1_desembolsos.png) | ![TT2](assets/screenshots/tt2_productos.png) | ![TT3](assets/screenshots/tt3_antiguedad.png) |
-
-| TT4 — Mora por Crédito (P2) | TT5 — NPS por Canal (P3) |
-| :---: | :---: |
-| ![TT4](assets/screenshots/tt4_mora_productos.png) | ![TT5](assets/screenshots/tt5_canales_nps.png) |
+| Página Tooltip | Gráfico Conectado | Métricas Complementarias + Storytelling |
+| :--- | :--- | :--- |
+| **`TT1 - Desembolsos vs Recup (P1)`** | `p1_chart_desembolsos` | 🔄 Ratio Recup./Desemb., 🏦 Cartera Activa, 💳 Créditos Activos, 📉 Morosidad del mes |
+| **`TT2 - Cartera Producto (P1)`** | `p1_donut_productos` | 📈 Tasa Interés Anual, ⏳ Plazo Promedio, 📉 Morosidad Producto, 👥 Créditos Activos |
+| **`TT3 - Antigüedad Mora (P1)`** | `p1_bar_antiguedad` | 📆 Días Mora Prom., 🏦 Provisiones NIIF 9, 🛡️ Cobertura Riesgo, 🏷️ Calificación |
+| **`TT4 - Mora por Crédito (P2)`** | `p2_bar_mora_prod` | 💸 Deuda Vencida, 🏦 Provisiones NIIF 9, ✂️ Cartera Castigada, 🛡️ Cobertura |
+| **`TT5 - NPS por Canal (P3)`** | `p3_bar_canal` | ⏱️ Tiempo Respuesta (hrs), 🎯 Score vs Meta Canal, 👍 % Promotores, ⚠️ % Detractores |
 
 ---
 
